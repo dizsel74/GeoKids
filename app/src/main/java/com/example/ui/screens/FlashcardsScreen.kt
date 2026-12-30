@@ -4,8 +4,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.delay
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,13 +38,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
-import com.example.ui.theme.GeoMint
-import com.example.ui.theme.GeoMintBorder
-import com.example.ui.theme.GeoMintCard
-import com.example.ui.theme.GeoMintSurface
+import com.example.ui.theme.GeoBlue
+import com.example.ui.theme.GeoBorder
+import com.example.ui.theme.GeoCard
+import com.example.ui.theme.GeoGreenStrong
 import com.example.ui.theme.GeoNavy
 import com.example.ui.theme.GeoNavyMuted
-import com.example.ui.theme.GeoOrange
+import com.example.ui.theme.GeoRedStrong
+import com.example.ui.theme.GeoSurface
+import com.example.ui.theme.GeoYellow
 
 data class Flashcard(
     val id: Int,
@@ -188,7 +188,7 @@ fun FlashcardsScreen(
     var currentIndex by remember { mutableStateOf(0) }
     var isFlipped by remember { mutableStateOf(false) }
 
-    val backgroundColor = GeoMintSurface
+    val backgroundColor = GeoSurface
 
     // Current flashcard
     val card = flashcards[currentIndex]
@@ -211,7 +211,8 @@ fun FlashcardsScreen(
             text = if (isSpanish) "¡Toca la tarjeta para ver la respuesta secreta!" else "Tap the card to reveal the secret answer!",
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontWeight = FontWeight.Normal,
-                fontSize = 13.sp
+                fontSize = 16.sp,
+                lineHeight = 22.sp
             ),
             color = GeoNavyMuted,
             modifier = Modifier.fillMaxWidth()
@@ -219,18 +220,16 @@ fun FlashcardsScreen(
 
         // Card Counter Bar
         Text(
-            text = "${currentIndex + 1} / ${flashcards.size}",
+            text = "${(currentIndex + 1).toString().padStart(2, '0')} / ${flashcards.size.toString().padStart(2, '0')}",
             style = MaterialTheme.typography.titleMedium.copy(
                 fontWeight = FontWeight.SemiBold,
                 color = GeoNavy
             ),
             modifier = Modifier
-                .background(GeoMint, RoundedCornerShape(12.dp))
-                .border(1.dp, GeoMintBorder, RoundedCornerShape(12.dp))
+                .background(GeoYellow, RoundedCornerShape(12.dp))
+                .border(1.dp, GeoBorder, RoundedCornerShape(12.dp))
                 .padding(horizontal = 16.dp, vertical = 6.dp)
         )
-
-        val scope = rememberCoroutineScope()
 
         // The Flippable Card Container
         FlippableCard(
@@ -268,23 +267,17 @@ fun FlashcardsScreen(
                     
                     // Translation button with Material Icon
                     IconButton(
-                        onClick = {
-                            scope.launch {
-                                showTranslation = true
-                                kotlinx.coroutines.delay(2000)
-                                showTranslation = false
-                            }
-                        },
+                        onClick = { showTranslation = !showTranslation },
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(top = 12.dp, end = 12.dp)
-                            .size(40.dp)
+                            .size(48.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Translate,
                             contentDescription = if (isSpanish) "Traducir" else "Translate",
-                            tint = GeoOrange,
-                            modifier = Modifier.size(22.dp)
+                            tint = GeoBlue,
+                            modifier = Modifier.size(24.dp)
                         )
                     }
                 }
@@ -325,7 +318,7 @@ fun FlashcardsScreen(
                     .testTag("prev_button"),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.White,
-                    disabledContainerColor = GeoMintCard
+                    disabledContainerColor = GeoCard
                 ),
                 shape = RoundedCornerShape(16.dp),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
@@ -340,7 +333,8 @@ fun FlashcardsScreen(
                 Text(
                     text = if (isSpanish) "Anterior" else "Back",
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 16.sp,
+                    fontSize = 18.sp,
+                    lineHeight = 24.sp,
                     color = if (currentIndex > 0) GeoNavy else GeoNavyMuted.copy(alpha = 0.5f)
                 )
             }
@@ -359,8 +353,8 @@ fun FlashcardsScreen(
                     .height(56.dp)
                     .testTag("next_button"),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoOrange,
-                    disabledContainerColor = GeoMintCard
+                    containerColor = GeoBlue,
+                    disabledContainerColor = GeoCard
                 ),
                 shape = RoundedCornerShape(16.dp),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
@@ -368,7 +362,8 @@ fun FlashcardsScreen(
                 Text(
                     text = if (isSpanish) "Siguiente" else "Next",
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 16.sp,
+                    fontSize = 18.sp,
+                    lineHeight = 24.sp,
                     color = if (currentIndex < flashcards.size - 1) Color.White else GeoNavyMuted.copy(alpha = 0.5f)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
@@ -438,7 +433,14 @@ fun CardSideContent(
     isSpanish: Boolean,
     isBack: Boolean
 ) {
-    val accentColor = if (isBack) Color(0xFF059669) else cardColor
+    val accentColor = if (isBack) GeoGreenStrong else cardColor
+    val smallTextColor = if (isBack) {
+        GeoGreenStrong
+    } else if (cardColor == Color(0xFFEF4444)) {
+        GeoRedStrong
+    } else {
+        cardColor
+    }
 
     Box(
         modifier = Modifier
@@ -446,7 +448,7 @@ fun CardSideContent(
             .background(Color.White)
             .border(
                 width = 5.dp,
-                color = if (isBack) Color(0xFF10B981) else cardColor,
+                color = if (isBack) GeoGreenStrong else cardColor,
                 shape = RoundedCornerShape(32.dp)
             )
             .padding(24.dp),
@@ -462,9 +464,11 @@ fun CardSideContent(
                 text = title,
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp,
+                    lineHeight = 19.sp,
                     letterSpacing = 2.sp
                 ),
-                color = if (isBack) Color(0xFF047857) else cardColor.copy(alpha = 0.85f),
+                color = smallTextColor,
                 textAlign = TextAlign.Center
             )
 
@@ -483,7 +487,7 @@ fun CardSideContent(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = accentColor,
+                    tint = smallTextColor,
                     modifier = Modifier.size(34.dp)
                 )
             }
@@ -495,8 +499,8 @@ fun CardSideContent(
                 text = text,
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = if (isBack) FontWeight.SemiBold else FontWeight.Medium,
-                    fontSize = if (isBack) 30.sp else 20.sp,
-                    lineHeight = if (isBack) 36.sp else 28.sp
+                    fontSize = if (isBack) 30.sp else 22.sp,
+                    lineHeight = if (isBack) 36.sp else 30.sp
                 ),
                 color = GeoNavy,
                 textAlign = TextAlign.Center
@@ -518,15 +522,17 @@ fun CardSideContent(
                 Icon(
                     imageVector = Icons.Default.Loop,
                     contentDescription = "Girar",
-                    tint = accentColor,
+                    tint = smallTextColor,
                     modifier = Modifier.size(20.dp)
                 )
                 Text(
                     text = if (isSpanish) "¡Voltear!" else "Flip over!",
                     style = MaterialTheme.typography.labelLarge.copy(
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp
                     ),
-                    color = accentColor
+                    color = smallTextColor
                 )
             }
         }

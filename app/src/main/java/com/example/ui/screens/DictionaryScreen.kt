@@ -4,14 +4,13 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.*
@@ -32,13 +31,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
-import com.example.ui.theme.GeoMint
-import com.example.ui.theme.GeoMintBorder
-import com.example.ui.theme.GeoMintCard
-import com.example.ui.theme.GeoMintSurface
+import com.example.ui.theme.GeoBlue
+import com.example.ui.theme.GeoBorder
+import com.example.ui.theme.GeoCard
 import com.example.ui.theme.GeoNavy
 import com.example.ui.theme.GeoNavyMuted
-import com.example.ui.theme.GeoOrange
+import com.example.ui.theme.GeoOutline
+import com.example.ui.theme.GeoRedStrong
+import com.example.ui.theme.GeoSurface
 
 sealed class ProgressionData(
     val id: String,
@@ -272,7 +272,7 @@ fun DictionaryScreen(
         }
     }
 
-    val backgroundColor = GeoMintSurface
+    val backgroundColor = GeoSurface
 
     Column(
         modifier = modifier
@@ -288,7 +288,8 @@ fun DictionaryScreen(
                    else "Explore the technical structure of polygons and the magic of 3D solids.",
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontWeight = FontWeight.Normal,
-                fontSize = 13.sp
+                fontSize = 16.sp,
+                lineHeight = 22.sp
             ),
             color = GeoNavyMuted,
             modifier = Modifier.fillMaxWidth()
@@ -300,8 +301,8 @@ fun DictionaryScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(GeoMintCard, RoundedCornerShape(16.dp))
-                .border(1.dp, GeoMint, RoundedCornerShape(16.dp))
+                .background(GeoCard, RoundedCornerShape(16.dp))
+                .border(1.5.dp, GeoOutline, RoundedCornerShape(16.dp))
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
@@ -313,7 +314,7 @@ fun DictionaryScreen(
                     }
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (activeSubTab == "2d_polygons") GeoOrange else Color.Transparent,
+                    containerColor = if (activeSubTab == "2d_polygons") GeoBlue else Color.Transparent,
                     contentColor = if (activeSubTab == "2d_polygons") Color.White else GeoNavy
                 ),
                 elevation = if (activeSubTab == "2d_polygons") ButtonDefaults.buttonElevation(defaultElevation = 2.dp) else null,
@@ -324,7 +325,8 @@ fun DictionaryScreen(
                 Text(
                     text = if (isSpanish) "Polígonos 2D" else "2D Polygons",
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 12.5.sp
+                    fontSize = 14.sp,
+                    lineHeight = 19.sp
                 )
             }
             Button(
@@ -335,7 +337,7 @@ fun DictionaryScreen(
                     }
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (activeSubTab == "2d_to_3d") GeoOrange else Color.Transparent,
+                    containerColor = if (activeSubTab == "2d_to_3d") GeoBlue else Color.Transparent,
                     contentColor = if (activeSubTab == "2d_to_3d") Color.White else GeoNavy
                 ),
                 elevation = if (activeSubTab == "2d_to_3d") ButtonDefaults.buttonElevation(defaultElevation = 2.dp) else null,
@@ -346,7 +348,8 @@ fun DictionaryScreen(
                 Text(
                     text = if (isSpanish) "De 2D a 3D" else "Flat to 3D Solid",
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 12.5.sp
+                    fontSize = 14.sp,
+                    lineHeight = 19.sp
                 )
             }
         }
@@ -392,11 +395,15 @@ fun DictionaryCard(
     item: ProgressionData,
     isSpanish: Boolean
 ) {
+    val textColor3D = if (item.color3D == Color(0xFFEF4444)) GeoRedStrong else item.color3D
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, GeoMintBorder, RoundedCornerShape(20.dp))
-            .clickable {
+            .border(1.5.dp, GeoOutline, RoundedCornerShape(20.dp))
+            .clickable(
+                onClickLabel = if (isSpanish) "Escuchar nombre" else "Listen to name"
+            ) {
                 com.example.ui.TtsManager.speak(item.solidEn)
             }
             .testTag("dictionary_card_${item.id}"),
@@ -426,6 +433,8 @@ fun DictionaryCard(
                         text = if (isSpanish) "2D Plano" else "2D Flat",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Medium,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
                             color = GeoNavyMuted
                         )
                     )
@@ -437,7 +446,7 @@ fun DictionaryCard(
                             text = if (isSpanish) item.flatEs else item.flatEn,
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.SemiBold,
-                                color = item.color3D
+                                color = textColor3D
                             ),
                             textAlign = TextAlign.Center
                         )
@@ -445,6 +454,8 @@ fun DictionaryCard(
                             text = if (isSpanish) item.flatEn else item.flatEs,
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontWeight = FontWeight.Normal,
+                                fontSize = 14.sp,
+                                lineHeight = 19.sp,
                                 color = GeoNavyMuted
                             ),
                             textAlign = TextAlign.Center
@@ -461,15 +472,16 @@ fun DictionaryCard(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = "Grows to",
-                        tint = item.color3D,
+                        tint = textColor3D,
                         modifier = Modifier.size(24.dp)
                     )
                     Text(
                         text = if (isSpanish) "¡Crece!" else "Grows!",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Medium,
-                            fontSize = 11.sp,
-                            color = item.color3D
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
+                            color = textColor3D
                         )
                     )
                 }
@@ -483,6 +495,8 @@ fun DictionaryCard(
                         text = if (isSpanish) "3D Sólido" else "3D Solid",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Medium,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
                             color = GeoNavyMuted
                         )
                     )
@@ -490,18 +504,32 @@ fun DictionaryCard(
                     ShapeCanvas(shapeId = item.id, is3D = true, color = item.color3D)
                     Spacer(modifier = Modifier.height(6.dp))
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = if (isSpanish) item.solidEs else item.solidEn,
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                color = item.color3D
-                            ),
-                            textAlign = TextAlign.Center
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = if (isSpanish) item.solidEs else item.solidEn,
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = textColor3D
+                                ),
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                contentDescription = null,
+                                tint = GeoNavyMuted,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                         Text(
                             text = if (isSpanish) item.solidEn else item.solidEs,
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontWeight = FontWeight.Normal,
+                                fontSize = 14.sp,
+                                lineHeight = 19.sp,
                                 color = GeoNavyMuted
                             ),
                             textAlign = TextAlign.Center
@@ -514,8 +542,8 @@ fun DictionaryCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(GeoMintCard, RoundedCornerShape(14.dp))
-                    .border(1.dp, GeoMint, RoundedCornerShape(14.dp))
+                    .background(GeoCard, RoundedCornerShape(14.dp))
+                    .border(1.dp, GeoBorder, RoundedCornerShape(14.dp))
                     .padding(12.dp)
             ) {
                 Row(
@@ -525,13 +553,15 @@ fun DictionaryCard(
                     Icon(
                         imageVector = Icons.Default.Lightbulb,
                         contentDescription = null,
-                        tint = GeoOrange,
+                        tint = GeoBlue,
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
                         text = if (isSpanish) "¿Cómo se forma?" else "How is it made?",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.SemiBold,
+                            fontSize = 16.sp,
+                            lineHeight = 22.sp,
                             color = GeoNavy
                         )
                     )
@@ -541,7 +571,8 @@ fun DictionaryCard(
                     text = if (isSpanish) item.explanationEs else item.explanationEn,
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.Normal,
-                        lineHeight = 18.sp
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp
                     ),
                     color = GeoNavy
                 )
@@ -831,14 +862,15 @@ fun Polygon2DCard(
     shape: Polygon2DData,
     isSpanish: Boolean
 ) {
-    val scope = rememberCoroutineScope()
     var showTranslation by remember(shape) { mutableStateOf(false) }
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, GeoMintBorder, RoundedCornerShape(20.dp))
-            .clickable {
+            .border(1.5.dp, GeoOutline, RoundedCornerShape(20.dp))
+            .clickable(
+                onClickLabel = if (isSpanish) "Escuchar nombre" else "Listen to name"
+            ) {
                 com.example.ui.TtsManager.speak(shape.nameEn)
             }
             .testTag("polygon_card_${shape.id}"),
@@ -871,32 +903,33 @@ fun Polygon2DCard(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
                         text = if (showTranslation) shape.nameEs else shape.nameEn,
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.SemiBold,
                             color = GeoNavy
-                        )
+                        ),
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                        contentDescription = null,
+                        tint = GeoNavyMuted,
+                        modifier = Modifier.size(20.dp)
                     )
                     
                     // Translation button
                     IconButton(
-                        onClick = {
-                            scope.launch {
-                                showTranslation = true
-                                delay(2000)
-                                showTranslation = false
-                            }
-                        },
-                        modifier = Modifier.size(28.dp)
+                        onClick = { showTranslation = !showTranslation },
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Translate,
                             contentDescription = if (isSpanish) "Traducir" else "Translate",
-                            tint = GeoOrange,
-                            modifier = Modifier.size(18.dp)
+                            tint = GeoBlue,
+                            modifier = Modifier.size(24.dp)
                         )
                     }
                 }
@@ -905,7 +938,8 @@ fun Polygon2DCard(
                     text = if (isSpanish) shape.descEs else shape.descEn,
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.Normal,
-                        lineHeight = 17.sp
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp
                     ),
                     color = GeoNavyMuted
                 )

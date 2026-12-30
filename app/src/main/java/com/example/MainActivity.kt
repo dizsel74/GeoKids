@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -32,8 +33,13 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -41,17 +47,19 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import java.util.Locale
 import com.example.ui.screens.DictionaryScreen
 import com.example.ui.screens.Explorer3DScreen
 import com.example.ui.screens.FlashcardsScreen
 import com.example.ui.screens.QuizScreen
-import com.example.ui.theme.GeoMint
-import com.example.ui.theme.GeoMintBorder
-import com.example.ui.theme.GeoMintCard
-import com.example.ui.theme.GeoMintSurface
+import com.example.ui.theme.GeoBlue
+import com.example.ui.theme.GeoBorder
+import com.example.ui.theme.GeoCard
 import com.example.ui.theme.GeoNavy
 import com.example.ui.theme.GeoNavyMuted
-import com.example.ui.theme.GeoOrange
+import com.example.ui.theme.GeoOutline
+import com.example.ui.theme.GeoSurface
+import com.example.ui.theme.GeoYellow
 import com.example.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -78,7 +86,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainAppLayout() {
     // Persistent global states across config changes
-    var isSpanish by rememberSaveable { mutableStateOf(false) }
+    var isSpanish by rememberSaveable { mutableStateOf(Locale.getDefault().language == "es") }
     var selectedTab by rememberSaveable { mutableStateOf("explorer") }
     var showAchievementsDialog by rememberSaveable { mutableStateOf(false) }
     var showExplorerHelpDialog by rememberSaveable { mutableStateOf(false) }
@@ -100,7 +108,7 @@ fun MainAppLayout() {
                 else -> "GeoKids"
             }
             val topBarSubtitle = when (selectedTab) {
-                "explorer" -> if (isSpanish) "¡Toca y gira las figuras con tu dedo!" else "Touch and spin the shapes with your finger!"
+                "explorer" -> if (isSpanish) "¡Gira las figuras!" else "Spin the shapes!"
                 else -> null
             }
 
@@ -110,15 +118,16 @@ fun MainAppLayout() {
                         Text(
                             text = topBarTitle,
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 20.sp,
+                            fontSize = 22.sp,
+                            lineHeight = 30.sp,
                             color = GeoNavy
                         )
                         if (topBarSubtitle != null) {
                             Text(
                                 text = topBarSubtitle,
                                 fontWeight = FontWeight.Normal,
-                                fontSize = 12.sp,
-                                lineHeight = 15.sp,
+                                fontSize = 14.sp,
+                                lineHeight = 19.sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 color = GeoNavyMuted
@@ -131,7 +140,7 @@ fun MainAppLayout() {
                         IconButton(
                             onClick = { showExplorerHelpDialog = true },
                             modifier = Modifier
-                                .size(40.dp)
+                                .size(48.dp)
                                 .testTag("help_button")
                         ) {
                             Icon(
@@ -142,12 +151,62 @@ fun MainAppLayout() {
                             )
                         }
                     }
+
+                    // Language toggle pill ("ES / EN")
+                    Box(
+                        modifier = Modifier
+                            .height(48.dp)
+                            .clickable(
+                                role = Role.Button,
+                                onClick = { isSpanish = !isSpanish }
+                            )
+                            .semantics {
+                                contentDescription = if (isSpanish) {
+                                    "Cambiar idioma, actual: Español"
+                                } else {
+                                    "Change language, current: English"
+                                }
+                            }
+                            .testTag("language_toggle_button"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .height(40.dp)
+                                .clip(RoundedCornerShape(20.dp))
+                                .background(GeoYellow)
+                                .border(1.5.dp, GeoNavy, RoundedCornerShape(20.dp))
+                                .padding(horizontal = 10.dp)
+                                .clearAndSetSemantics { },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "ES",
+                                fontSize = 15.sp,
+                                fontWeight = if (isSpanish) FontWeight.SemiBold else FontWeight.Normal,
+                                color = GeoNavy
+                            )
+                            Text(
+                                text = " / ",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Normal,
+                                color = GeoNavyMuted
+                            )
+                            Text(
+                                text = "EN",
+                                fontSize = 15.sp,
+                                fontWeight = if (!isSpanish) FontWeight.SemiBold else FontWeight.Normal,
+                                color = GeoNavy
+                            )
+                        }
+                    }
+
                     // Achievements Trophy Button
                     IconButton(
                         onClick = { showAchievementsDialog = true },
                         modifier = Modifier
-                            .padding(end = 8.dp)
-                            .size(40.dp)
+                            .padding(end = 4.dp)
+                            .size(48.dp)
                             .testTag("achievements_button")
                     ) {
                         Icon(
@@ -161,7 +220,7 @@ fun MainAppLayout() {
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.White
                 ),
-                modifier = Modifier.border(width = 1.dp, color = GeoMintBorder)
+                modifier = Modifier.border(width = 1.dp, color = GeoBorder)
             )
         },
         bottomBar = {
@@ -169,13 +228,13 @@ fun MainAppLayout() {
                 containerColor = Color.White,
                 tonalElevation = 4.dp,
                 modifier = Modifier
-                    .border(width = 1.dp, color = GeoMintBorder)
+                    .border(width = 1.dp, color = GeoBorder)
                     .testTag("bottom_nav_bar")
             ) {
                 val navItemColors = NavigationBarItemDefaults.colors(
                     selectedIconColor = GeoNavy,
                     selectedTextColor = GeoNavy,
-                    indicatorColor = GeoMint,
+                    indicatorColor = GeoYellow,
                     unselectedIconColor = GeoNavyMuted,
                     unselectedTextColor = GeoNavyMuted
                 )
@@ -194,7 +253,8 @@ fun MainAppLayout() {
                         Text(
                             text = if (isSpanish) "Figuras 3D" else "3D Shapes",
                             fontWeight = FontWeight.Medium,
-                            fontSize = 11.sp,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -217,7 +277,8 @@ fun MainAppLayout() {
                         Text(
                             text = if (isSpanish) "De 2D a 3D" else "Flat to Solid",
                             fontWeight = FontWeight.Medium,
-                            fontSize = 11.sp,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -246,7 +307,8 @@ fun MainAppLayout() {
                         Text(
                             text = if (isSpanish) "Tarjetas" else "Flashcards",
                             fontWeight = FontWeight.Medium,
-                            fontSize = 11.sp,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -269,7 +331,8 @@ fun MainAppLayout() {
                         Text(
                             text = if (isSpanish) "Prueba" else "Exit Ticket",
                             fontWeight = FontWeight.Medium,
-                            fontSize = 11.sp,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -284,7 +347,7 @@ fun MainAppLayout() {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            color = GeoMintSurface
+            color = GeoSurface
         ) {
             when (selectedTab) {
                 "explorer" -> Explorer3DScreen(
@@ -311,7 +374,7 @@ fun AchievementsDialog(
             Button(
                 onClick = onDismiss,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoOrange,
+                    containerColor = GeoBlue,
                     contentColor = Color.White
                 ),
                 shape = RoundedCornerShape(12.dp),
@@ -320,7 +383,8 @@ fun AchievementsDialog(
                 Text(
                     text = if (isSpanish) "¡Excelente!" else "Awesome!",
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 15.sp
+                    fontSize = 18.sp,
+                    lineHeight = 24.sp
                 )
             }
         },
@@ -341,7 +405,8 @@ fun AchievementsDialog(
                 Text(
                     text = if (isSpanish) "Reiniciar" else "Reset",
                     fontWeight = FontWeight.Medium,
-                    fontSize = 14.sp,
+                    fontSize = 18.sp,
+                    lineHeight = 24.sp,
                     color = GeoNavyMuted
                 )
             }
@@ -355,14 +420,15 @@ fun AchievementsDialog(
                 Icon(
                     imageVector = Icons.Outlined.EmojiEvents,
                     contentDescription = null,
-                    tint = GeoOrange,
+                    tint = GeoBlue,
                     modifier = Modifier.size(26.dp)
                 )
                 Text(
                     text = if (isSpanish) "Mis Logros" else "My Achievements",
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 22.sp
+                        fontSize = 22.sp,
+                        lineHeight = 30.sp
                     ),
                     color = GeoNavy
                 )
@@ -388,17 +454,22 @@ fun AchievementsDialog(
             ) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = GeoMintCard),
+                    colors = CardDefaults.cardColors(containerColor = GeoCard),
                     shape = RoundedCornerShape(16.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, GeoMint)
+                    border = androidx.compose.foundation.BorderStroke(1.dp, GeoBorder)
                 ) {
                     Column(
                         modifier = Modifier.padding(12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        val unlockedFormatted = unlockedCount.toString().padStart(2, '0')
                         Text(
-                            text = if (isSpanish) "¡Llevas $unlockedCount de 4 insignias!" else "You have $unlockedCount of 4 badges!",
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                            text = if (isSpanish) "¡Llevas $unlockedFormatted de 04 insignias!" else "You have $unlockedFormatted of 04 badges!",
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 16.sp,
+                                lineHeight = 22.sp
+                            ),
                             color = GeoNavy
                         )
                         Spacer(modifier = Modifier.height(8.dp))
@@ -407,8 +478,8 @@ fun AchievementsDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(12.dp)
-                                .border(1.dp, GeoMintBorder, RoundedCornerShape(6.dp)),
-                            color = GeoOrange,
+                                .border(1.dp, GeoBorder, RoundedCornerShape(6.dp)),
+                            color = GeoBlue,
                             trackColor = Color.White,
                             strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
                         )
@@ -524,14 +595,22 @@ fun AchievementCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp
+                    ),
                     color = if (isUnlocked) GeoNavy else GeoNavyMuted
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = if (isUnlocked) desc else req,
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal),
-                    color = if (isUnlocked) GeoNavyMuted else Color(0xFF94A3B8)
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp
+                    ),
+                    color = if (isUnlocked) GeoNavyMuted else GeoOutline
                 )
             }
         }

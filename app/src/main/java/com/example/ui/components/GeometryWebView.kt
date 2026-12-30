@@ -5,8 +5,9 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 
@@ -17,9 +18,15 @@ fun GeometryWebView(
     showVertices: Boolean,
     showEdges: Boolean,
     showFaces: Boolean,
+    autoRotate: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val htmlContent = remember { getHtmlContent() }
+    val latestShape by rememberUpdatedState(shape)
+    val latestVertices by rememberUpdatedState(showVertices)
+    val latestEdges by rememberUpdatedState(showEdges)
+    val latestFaces by rememberUpdatedState(showFaces)
+    val latestAutoRotate by rememberUpdatedState(autoRotate)
 
     AndroidView(
         factory = { context ->
@@ -36,7 +43,7 @@ fun GeometryWebView(
                         super.onPageFinished(view, url)
                         // Inject initial states once loaded
                         view?.evaluateJavascript(
-                            "setShape('$shape', $showVertices, $showEdges, $showFaces)",
+                            "setShape('$latestShape', $latestVertices, $latestEdges, $latestFaces); setAutoRotate($latestAutoRotate);",
                             null
                         )
                     }
@@ -46,7 +53,7 @@ fun GeometryWebView(
         },
         update = { webView ->
             webView.evaluateJavascript(
-                "setShape('$shape', $showVertices, $showEdges, $showFaces)",
+                "setShape('$shape', $showVertices, $showEdges, $showFaces); setAutoRotate($autoRotate);",
                 null
             )
         },
@@ -66,7 +73,7 @@ private fun getHtmlContent(): String {
                     margin: 0;
                     padding: 0;
                     overflow: hidden;
-                    background-color: #F8F9FA;
+                    background-color: #FFFFFF;
                     user-select: none;
                     -webkit-user-select: none;
                     touch-action: none;
@@ -127,6 +134,12 @@ private fun getHtmlContent(): String {
                     } else if (!hasThree && canvasRenderer) {
                         canvasRenderer.setShape(shape);
                     }
+                };
+
+                var autoRotateEnabled = true;
+
+                window.setAutoRotate = function(on) {
+                    autoRotateEnabled = !!on;
                 };
 
                 // Touch and drag rotation states
@@ -214,7 +227,7 @@ private fun getHtmlContent(): String {
                 function initThree() {
                     var canvas = document.getElementById('geometryCanvas');
                     scene = new THREE.Scene();
-                    scene.background = new THREE.Color(0xF8F9FA);
+                    scene.background = new THREE.Color(0xFFFFFF);
 
                     camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
                     camera.position.z = 5;
@@ -242,7 +255,7 @@ private fun getHtmlContent(): String {
                             requestAnimationFrame(threeRenderer.animate);
                             
                             // Auto rotation when not dragging
-                            if (!isDragging) {
+                            if (!isDragging && autoRotateEnabled) {
                                 rotationY += 0.005;
                             }
 
@@ -782,7 +795,7 @@ private fun getHtmlContent(): String {
                         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                         // Auto-rotate if not dragging
-                        if (!isDragging) {
+                        if (!isDragging && autoRotateEnabled) {
                             rotationY += 0.005;
                         }
 

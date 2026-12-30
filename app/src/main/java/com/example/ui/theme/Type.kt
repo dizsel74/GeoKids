@@ -4,6 +4,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.example.R
 
 val RubikFontFamily = FontFamily(
@@ -26,8 +27,8 @@ val Typography = Typography(
     titleSmall = DefaultTypography.titleSmall.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Medium),
     bodyLarge = DefaultTypography.bodyLarge.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Normal),
     bodyMedium = DefaultTypography.bodyMedium.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Normal),
-    bodySmall = DefaultTypography.bodySmall.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Normal),
+    bodySmall = DefaultTypography.bodySmall.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 19.sp),
     labelLarge = DefaultTypography.labelLarge.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Medium),
-    labelMedium = DefaultTypography.labelMedium.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Medium),
-    labelSmall = DefaultTypography.labelSmall.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Medium),
+    labelMedium = DefaultTypography.labelMedium.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 19.sp),
+    labelSmall = DefaultTypography.labelSmall.copy(fontFamily = RubikFontFamily, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 19.sp),
 )

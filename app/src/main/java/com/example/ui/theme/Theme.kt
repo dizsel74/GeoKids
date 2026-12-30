@@ -7,14 +7,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = GeoOrange,
+    primary = GeoBlue,
     onPrimary = Color.White,
     primaryContainer = GeoNavy,
     onPrimaryContainer = Color.White,
-    secondary = GeoMint,
+    secondary = GeoYellow,
     onSecondary = GeoNavy,
     secondaryContainer = GeoNavy,
-    onSecondaryContainer = GeoMint,
+    onSecondaryContainer = GeoYellow,
     background = GeoNavy,
     onBackground = Color.White,
     surface = GeoNavy,
@@ -22,23 +22,26 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = GeoOrange,
+    primary = GeoBlue,
     onPrimary = Color.White,
-    primaryContainer = GeoOrangeSoft,
+    primaryContainer = GeoCard,
     onPrimaryContainer = GeoNavy,
-    secondary = GeoMint,
+    secondary = GeoYellow,
     onSecondary = GeoNavy,
-    secondaryContainer = GeoMintCard,
+    secondaryContainer = GeoCard,
     onSecondaryContainer = GeoNavy,
     tertiary = GeoNavy,
     onTertiary = Color.White,
-    background = GeoMintSurface,
+    background = GeoSurface,
     onBackground = GeoNavy,
     surface = GeoSurfaceWhite,
     onSurface = GeoNavy,
-    surfaceVariant = GeoMintCard,
+    surfaceVariant = GeoCard,
     onSurfaceVariant = GeoNavyMuted,
-    outline = GeoMintBorder,
+    outline = GeoOutline,
+    outlineVariant = GeoBorder,
+    error = GeoRedStrong,
+    onError = Color.White,
 )
 
 @Composable

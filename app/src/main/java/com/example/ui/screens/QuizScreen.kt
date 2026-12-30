@@ -37,13 +37,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
-import com.example.ui.theme.GeoMint
-import com.example.ui.theme.GeoMintBorder
-import com.example.ui.theme.GeoMintCard
-import com.example.ui.theme.GeoMintSurface
+import com.example.ui.theme.GeoBlue
+import com.example.ui.theme.GeoBorder
+import com.example.ui.theme.GeoCard
+import com.example.ui.theme.GeoGreenStrong
 import com.example.ui.theme.GeoNavy
 import com.example.ui.theme.GeoNavyMuted
-import com.example.ui.theme.GeoOrange
+import com.example.ui.theme.GeoOutline
+import com.example.ui.theme.GeoRedStrong
+import com.example.ui.theme.GeoSurface
+import com.example.ui.theme.GeoYellow
 
 data class QuizQuestion(
     val id: Int,
@@ -182,7 +185,7 @@ fun QuizScreen(
 
     val scrollState = rememberScrollState()
 
-    val backgroundColor = GeoMintSurface
+    val backgroundColor = GeoSurface
 
     Column(
         modifier = modifier
@@ -207,19 +210,19 @@ fun QuizScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(10.dp)
-                        .border(1.dp, GeoMintBorder, RoundedCornerShape(5.dp)),
-                    color = GeoOrange,
-                    trackColor = GeoMintCard,
+                        .border(1.dp, GeoBorder, RoundedCornerShape(5.dp)),
+                    color = GeoBlue,
+                    trackColor = GeoCard,
                     strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
                 )
 
                 Text(
-                    text = "${currentQuestionIndex + 1} / ${questions.size}",
+                    text = "${(currentQuestionIndex + 1).toString().padStart(2, '0')} / ${questions.size.toString().padStart(2, '0')}",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = GeoNavy,
                     modifier = Modifier
-                        .background(GeoMint, RoundedCornerShape(12.dp))
-                        .border(1.dp, GeoMintBorder, RoundedCornerShape(12.dp))
+                        .background(GeoYellow, RoundedCornerShape(12.dp))
+                        .border(1.dp, GeoBorder, RoundedCornerShape(12.dp))
                         .padding(horizontal = 14.dp, vertical = 6.dp)
                 )
             }
@@ -228,7 +231,7 @@ fun QuizScreen(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.dp, GeoMintBorder, RoundedCornerShape(20.dp)),
+                    .border(1.dp, GeoBorder, RoundedCornerShape(20.dp)),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
@@ -238,21 +241,24 @@ fun QuizScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
+                    val questionNumber = (currentQuestionIndex + 1).toString().padStart(2, '0')
                     Text(
-                        text = if (isSpanish) "Pregunta ${currentQuestionIndex + 1}" else "Question ${currentQuestionIndex + 1}",
+                        text = if (isSpanish) "Pregunta $questionNumber" else "Question $questionNumber",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Medium,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
                             letterSpacing = 1.5.sp
                         ),
-                        color = GeoOrange
+                        color = GeoBlue
                     )
 
                     Text(
                         text = if (isSpanish) question.textEs else question.textEn,
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 19.sp,
-                            lineHeight = 25.sp
+                            fontSize = 22.sp,
+                            lineHeight = 30.sp
                         ),
                         color = GeoNavy,
                         textAlign = TextAlign.Center
@@ -273,20 +279,20 @@ fun QuizScreen(
                     val cardContainerColor = when {
                         isAnswerSubmitted && isCorrect -> Color(0xFFECFDF5) // Correct highlight (green)
                         isAnswerSubmitted && isSelected && !isCorrect -> Color(0xFFFEF2F2) // Wrong highlight (red)
-                        isSelected -> GeoMintCard // Selected highlight (soft mint)
+                        isSelected -> GeoCard // Selected highlight (soft cream/yellow)
                         else -> Color.White
                     }
 
                     val cardBorderColor = when {
-                        isAnswerSubmitted && isCorrect -> Color(0xFF10B981) // Green border
-                        isAnswerSubmitted && isSelected && !isCorrect -> Color(0xFFEF4444) // Red border
+                        isAnswerSubmitted && isCorrect -> GeoGreenStrong // Green border
+                        isAnswerSubmitted && isSelected && !isCorrect -> GeoRedStrong // Red border
                         isSelected -> GeoNavy // Navy border
-                        else -> GeoMintBorder // Mint border
+                        else -> GeoOutline // Accessible outline for touchable option
                     }
 
                     val textColor = when {
-                        isAnswerSubmitted && isCorrect -> Color(0xFF047857)
-                        isAnswerSubmitted && isSelected && !isCorrect -> Color(0xFFB91C1C)
+                        isAnswerSubmitted && isCorrect -> GeoGreenStrong
+                        isAnswerSubmitted && isSelected && !isCorrect -> GeoRedStrong
                         isSelected -> GeoNavy
                         else -> GeoNavy
                     }
@@ -298,7 +304,7 @@ fun QuizScreen(
                                 selectedAnswerIndex = index
                             }
                             .border(
-                                width = if (isSelected || (isAnswerSubmitted && isCorrect)) 2.dp else 1.dp,
+                                width = if (isSelected || (isAnswerSubmitted && isCorrect)) 2.dp else 1.5.dp,
                                 color = cardBorderColor,
                                 shape = RoundedCornerShape(16.dp)
                             )
@@ -317,7 +323,8 @@ fun QuizScreen(
                                 text = optionText,
                                 style = MaterialTheme.typography.bodyLarge.copy(
                                     fontWeight = FontWeight.Medium,
-                                    fontSize = 17.sp
+                                    fontSize = 18.sp,
+                                    lineHeight = 24.sp
                                 ),
                                 color = textColor,
                                 modifier = Modifier.weight(1f)
@@ -353,9 +360,9 @@ fun QuizScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.5.dp, GeoMint, RoundedCornerShape(16.dp)),
+                        .border(1.5.dp, GeoBorder, RoundedCornerShape(16.dp)),
                     shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = GeoMintCard)
+                    colors = CardDefaults.cardColors(containerColor = GeoCard)
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
@@ -369,7 +376,7 @@ fun QuizScreen(
                             Icon(
                                 imageVector = if (isUserCorrect) Icons.Default.CheckCircle else Icons.Default.Lightbulb,
                                 contentDescription = null,
-                                tint = if (isUserCorrect) Color(0xFF047857) else GeoOrange,
+                                tint = if (isUserCorrect) GeoGreenStrong else GeoBlue,
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
@@ -380,12 +387,17 @@ fun QuizScreen(
                                 },
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 16.sp,
-                                color = if (isUserCorrect) Color(0xFF047857) else GeoOrange
+                                lineHeight = 22.sp,
+                                color = if (isUserCorrect) GeoGreenStrong else GeoBlue
                             )
                         }
                         Text(
                             text = if (isSpanish) question.explanationEs else question.explanationEn,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Normal),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontWeight = FontWeight.Normal,
+                                fontSize = 16.sp,
+                                lineHeight = 22.sp
+                            ),
                             color = GeoNavy
                         )
                     }
@@ -425,8 +437,8 @@ fun QuizScreen(
                     .height(56.dp)
                     .testTag("quiz_action_button"),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoOrange,
-                    disabledContainerColor = GeoMintCard
+                    containerColor = GeoBlue,
+                    disabledContainerColor = GeoCard
                 ),
                 shape = RoundedCornerShape(16.dp),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
@@ -442,7 +454,8 @@ fun QuizScreen(
                 Text(
                     text = actionText,
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 17.sp,
+                    fontSize = 18.sp,
+                    lineHeight = 24.sp,
                     color = actionTint
                 )
                 if (isAnswerSubmitted) {
@@ -466,7 +479,7 @@ fun QuizScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 24.dp)
-                    .border(1.dp, GeoMintBorder, RoundedCornerShape(24.dp))
+                    .border(1.dp, GeoBorder, RoundedCornerShape(24.dp))
                     .testTag("results_card"),
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -485,14 +498,14 @@ fun QuizScreen(
                         Canvas(modifier = Modifier.fillMaxSize()) {
                             // Celebrate drawing background circles
                             drawCircle(
-                                color = GeoMint,
+                                color = GeoYellow,
                                 radius = size.minDimension / 2
                             )
                         }
                         Icon(
                             imageVector = Icons.Default.Star,
                             contentDescription = "Star",
-                            tint = GeoOrange,
+                            tint = GeoNavy,
                             modifier = Modifier.size(64.dp)
                         )
                     }
@@ -510,12 +523,12 @@ fun QuizScreen(
 
                     // Numerical fraction
                     Text(
-                        text = "$score / ${questions.size}",
+                        text = "${score.toString().padStart(2, '0')} / ${questions.size.toString().padStart(2, '0')}",
                         style = MaterialTheme.typography.displayMedium.copy(
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 54.sp
                         ),
-                        color = GeoOrange,
+                        color = GeoBlue,
                         textAlign = TextAlign.Center
                     )
 
@@ -529,7 +542,8 @@ fun QuizScreen(
                         },
                         style = MaterialTheme.typography.bodyLarge.copy(
                             fontWeight = FontWeight.Normal,
-                            fontSize = 16.sp
+                            fontSize = 16.sp,
+                            lineHeight = 22.sp
                         ),
                         color = GeoNavy,
                         textAlign = TextAlign.Center,
@@ -546,7 +560,7 @@ fun QuizScreen(
                         Icon(
                             imageVector = Icons.Outlined.EmojiEvents,
                             contentDescription = null,
-                            tint = GeoOrange,
+                            tint = GeoBlue,
                             modifier = Modifier.size(22.dp)
                         )
                         Text(
@@ -616,7 +630,7 @@ fun QuizScreen(
                             .height(56.dp)
                             .testTag("restart_button"),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = GeoOrange,
+                            containerColor = GeoBlue,
                             contentColor = Color.White
                         ),
                         shape = RoundedCornerShape(16.dp),
@@ -632,7 +646,8 @@ fun QuizScreen(
                         Text(
                             text = if (isSpanish) "Volver a Intentar" else "Try Again",
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 17.sp,
+                            fontSize = 18.sp,
+                            lineHeight = 24.sp,
                             color = Color.White
                         )
                     }
@@ -658,12 +673,12 @@ fun ResultsBadgeItem(
             modifier = Modifier
                 .size(60.dp)
                 .background(
-                    if (isUnlocked) color.copy(alpha = 0.18f) else GeoMintSurface,
+                    if (isUnlocked) color.copy(alpha = 0.18f) else GeoSurface,
                     RoundedCornerShape(30.dp)
                 )
                 .border(
                     width = if (isUnlocked) 2.dp else 1.dp,
-                    color = if (isUnlocked) color else GeoMintBorder,
+                    color = if (isUnlocked) color else GeoBorder,
                     shape = RoundedCornerShape(30.dp)
                 ),
             contentAlignment = Alignment.Center
@@ -696,7 +711,8 @@ fun ResultsBadgeItem(
         Text(
             text = title,
             fontWeight = FontWeight.Medium,
-            fontSize = 11.sp,
+            fontSize = 14.sp,
+            lineHeight = 19.sp,
             color = if (isUnlocked) GeoNavy else GeoNavyMuted
         )
     }
