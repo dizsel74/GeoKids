@@ -16,7 +16,6 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Circle
-import androidx.compose.material.icons.filled.HorizontalRule
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Square
@@ -47,7 +46,6 @@ import com.example.ui.components.GeometryWebView
 import com.example.ui.theme.GeoBlue
 import com.example.ui.theme.GeoBorder
 import com.example.ui.theme.GeoCard
-import com.example.ui.theme.GeoGreenStrong
 import com.example.ui.theme.GeoNavy
 import com.example.ui.theme.GeoOutline
 import com.example.ui.theme.GeoSurface
@@ -395,8 +393,9 @@ fun Explorer3DScreen(
                         subLabelEn = "Corners",
                         isSelected = showVertices,
                         onToggle = { showVertices = it },
-                        activeColor = Color(0xFFEF4444),
-                        bgColor = Color(0xFFFEF2F2),
+                        activeColor = Color(0xFFFF5A36),
+                        bgColor = Color(0xFFFFF1EC),
+                        numberColor = Color(0xFFE0401C),
                         isSpanish = isSpanish,
                         modifier = Modifier
                             .weight(1f)
@@ -412,8 +411,9 @@ fun Explorer3DScreen(
                         subLabelEn = "Lines",
                         isSelected = showEdges,
                         onToggle = { showEdges = it },
-                        activeColor = Color(0xFF2563EB),
-                        bgColor = Color(0xFFEFF6FF),
+                        activeColor = Color(0xFF0B1A4F),
+                        bgColor = Color(0xFFEEF0F7),
+                        numberColor = Color(0xFF0B1A4F),
                         isSpanish = isSpanish,
                         modifier = Modifier
                             .weight(1f)
@@ -429,8 +429,9 @@ fun Explorer3DScreen(
                         subLabelEn = "Sides",
                         isSelected = showFaces,
                         onToggle = { showFaces = it },
-                        activeColor = Color(0xFF10B981),
-                        bgColor = Color(0xFFECFDF5),
+                        activeColor = Color(0xFF4E7DFF),
+                        bgColor = Color(0xFFEEF3FF),
+                        numberColor = Color(0xFF4E7DFF),
                         isSpanish = isSpanish,
                         modifier = Modifier
                             .weight(1f)
@@ -462,86 +463,109 @@ fun Explorer3DScreen(
 
     // Interactive Help Dialog for kids
     if (showHelpDialog) {
-        AlertDialog(
-            onDismissRequest = onDismissHelpDialog,
-            containerColor = Color.White,
-            titleContentColor = GeoNavy,
-            textContentColor = GeoNavy,
-            title = {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.HelpOutline,
-                        contentDescription = null,
-                        tint = GeoBlue,
-                        modifier = Modifier.size(26.dp)
-                    )
-                    Text(
-                        text = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 22.sp,
-                            lineHeight = 30.sp
-                        ),
-                        color = GeoNavy
-                    )
-                }
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    BulletPoint(
-                        icon = Icons.Default.Autorenew,
-                        iconTint = GeoBlue,
-                        textEs = "Gira con tu dedo: Arrastra tu dedo por el visor para girar el cuerpo en todas direcciones.",
-                        textEn = "Spin with your finger: Drag across the screen to rotate the shape in all directions.",
-                        isSpanish = isSpanish
-                    )
-                    BulletPoint(
-                        icon = Icons.Default.Circle,
-                        iconTint = Color(0xFFEF4444),
-                        textEs = "Vértices: Son las 'esquinas' donde se juntan las líneas. ¡Se iluminan con esferas rojas!",
-                        textEn = "Vertices: These are the 'corners' where lines meet. They glow with red spheres!",
-                        isSpanish = isSpanish
-                    )
-                    BulletPoint(
-                        icon = Icons.Default.HorizontalRule,
-                        iconTint = Color(0xFF2563EB),
-                        textEs = "Aristas: Son las 'líneas' o bordes que conectan las esquinas. ¡Se vuelven de color azul fuerte!",
-                        textEn = "Edges: These are the 'lines' or borders connecting corners. They turn solid deep blue!",
-                        isSpanish = isSpanish
-                    )
-                    BulletPoint(
-                        icon = Icons.Default.Square,
-                        iconTint = GeoGreenStrong,
-                        textEs = "Caras: Son las superficies 'planas' o lados de la figura. ¡Se pintan de color verde!",
-                        textEn = "Faces: These are the flat side surfaces of the shape. They are painted green!",
-                        isSpanish = isSpanish
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = onDismissHelpDialog,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = GeoBlue,
-                        contentColor = Color.White
-                    ),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text(
-                        text = if (isSpanish) "¡Entendido!" else "Got it!",
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 18.sp,
-                        lineHeight = 24.sp
-                    )
-                }
-            },
-            shape = RoundedCornerShape(24.dp)
+        ExplorerHelpDialog(
+            isSpanish = isSpanish,
+            onDismiss = onDismissHelpDialog
         )
     }
+}
+
+@Composable
+fun ExplorerHelpDialog(
+    isSpanish: Boolean,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color.White,
+        titleContentColor = GeoNavy,
+        textContentColor = GeoNavy,
+        title = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.HelpOutline,
+                    contentDescription = null,
+                    tint = GeoBlue,
+                    modifier = Modifier.size(26.dp)
+                )
+                Text(
+                    text = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 22.sp,
+                        lineHeight = 30.sp
+                    ),
+                    color = GeoNavy
+                )
+            }
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                BulletPoint(
+                    icon = Icons.Default.Autorenew,
+                    iconTint = GeoBlue,
+                    textEs = "Gira con tu dedo: Arrastra tu dedo por el visor para girar el cuerpo en todas direcciones.",
+                    textEn = "Spin with your finger: Drag across the screen to rotate the shape in all directions.",
+                    isSpanish = isSpanish
+                )
+                BulletPoint(
+                    icon = Icons.Default.Circle,
+                    iconTint = Color(0xFFFF5A36),
+                    textEs = "Vértices: Son las 'esquinas' donde se juntan las líneas. ¡Se iluminan con esferas rojas!",
+                    textEn = "Vertices: These are the 'corners' where lines meet. They glow with red spheres!",
+                    isSpanish = isSpanish
+                )
+                BulletPoint(
+                    iconContent = {
+                        Box(
+                            modifier = Modifier
+                                .padding(top = 2.dp)
+                                .size(18.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(width = 18.dp, height = 6.dp)
+                                    .background(Color(0xFF0B1A4F), RoundedCornerShape(3.dp))
+                            )
+                        }
+                    },
+                    textEs = "Aristas: Son las 'líneas' o bordes que unen las esquinas. ¡Son líneas gruesas azul marino!",
+                    textEn = "Edges: These are the 'lines' or borders connecting corners. They are thick dark navy lines!",
+                    isSpanish = isSpanish
+                )
+                BulletPoint(
+                    icon = Icons.Default.Square,
+                    iconTint = Color(0xFF4E7DFF),
+                    textEs = "Caras: Son las superficies planas de los lados de la figura. ¡Están pintadas de azul!",
+                    textEn = "Faces: These are the flat side surfaces of the shape. They are painted blue!",
+                    isSpanish = isSpanish
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onDismiss,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = GeoBlue,
+                    contentColor = Color.White
+                ),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text(
+                    text = if (isSpanish) "¡Entendido!" else "Got it!",
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 18.sp,
+                    lineHeight = 24.sp
+                )
+            }
+        },
+        shape = RoundedCornerShape(24.dp)
+    )
 }
 
 private fun borderStroke(width: androidx.compose.ui.unit.Dp, color: Color) =
@@ -558,6 +582,7 @@ fun StatCounter(
     onToggle: (Boolean) -> Unit,
     activeColor: Color,
     bgColor: Color,
+    numberColor: Color = activeColor,
     isSpanish: Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -570,7 +595,7 @@ fun StatCounter(
         label = "stat_border_color"
     )
     val primaryContentColor by animateColorAsState(
-        targetValue = if (isSelected) activeColor else Color(0xFF475569),
+        targetValue = if (isSelected) numberColor else Color(0xFF475569),
         label = "stat_primary_content_color"
     )
     val secondaryContentColor by animateColorAsState(
@@ -686,19 +711,36 @@ fun BulletPoint(
     textEn: String,
     isSpanish: Boolean
 ) {
+    BulletPoint(
+        iconContent = {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .size(18.dp)
+            )
+        },
+        textEs = textEs,
+        textEn = textEn,
+        isSpanish = isSpanish
+    )
+}
+
+@Composable
+fun BulletPoint(
+    iconContent: @Composable () -> Unit,
+    textEs: String,
+    textEn: String,
+    isSpanish: Boolean
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = iconTint,
-            modifier = Modifier
-                .padding(top = 2.dp)
-                .size(18.dp)
-        )
+        iconContent()
         Text(
             text = if (isSpanish) textEs else textEn,
             style = MaterialTheme.typography.bodyMedium.copy(

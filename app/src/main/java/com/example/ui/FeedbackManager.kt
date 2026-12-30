@@ -1,6 +1,7 @@
 package com.example.ui
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
@@ -12,23 +13,45 @@ import android.util.Log
 import android.view.HapticFeedbackConstants
 import android.view.SoundEffectConstants
 import android.view.View
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
 
 object FeedbackManager {
     private const val TAG = "FeedbackManager"
+    private const val PREFS_NAME = "geokids_settings"
+    private const val KEY_FEEDBACK_ENABLED = "sound_vibration_enabled"
     private const val SAMPLE_RATE = 22050
     private const val CLICK_DURATION_MS = 28
+
+    private var sharedPrefs: SharedPreferences? = null
+
+    var isEnabled by mutableStateOf(true)
+        private set
 
     private val audioLock = Any()
     private var clickTrack: AudioTrack? = null
     private val clickPcm: ShortArray by lazy { generateClickPcm() }
 
+    fun init(context: Context) {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        sharedPrefs = prefs
+        isEnabled = prefs.getBoolean(KEY_FEEDBACK_ENABLED, true)
+    }
+
+    fun updateEnabled(enabled: Boolean) {
+        isEnabled = enabled
+        sharedPrefs?.edit()?.putBoolean(KEY_FEEDBACK_ENABLED, enabled)?.apply()
+    }
+
     /**
      * Triggers a subtle, crisp tactile vibration for toggle interactions.
      */
     fun vibrateToggle(context: Context, view: View) {
+        if (!isEnabled) return
         try {
             val vibrator = getVibrator(context)
             if (vibrator != null && vibrator.hasVibrator()) {
@@ -55,6 +78,7 @@ object FeedbackManager {
      * Plays a short, crisp UI click sound for Next / Back navigation actions.
      */
     fun playClick(view: View) {
+        if (!isEnabled) return
         synchronized(audioLock) {
             try {
                 val track = ensureClickTrack()
