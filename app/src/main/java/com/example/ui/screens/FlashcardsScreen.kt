@@ -59,118 +59,118 @@ fun FlashcardsScreen(
         listOf(
             Flashcard(
                 id = 1,
-                questionEs = "Figura 3D con 6 caras cuadradas iguales.\n\n¡Es como un dado!",
-                questionEn = "3D shape with 6 equal square faces.\n\nIt's like a playing die!",
-                answerEs = "El Cubo",
-                answerEn = "The Cube",
+                questionEs = "Figura 3D con 6 caras cuadradas.\n\n¡Parece un dado!",
+                questionEn = "A 3D shape with 6 square faces.\n\nIt looks like a dice!",
+                answerEs = "¡Es un cubo!",
+                answerEn = "It's a cube!",
                 icon = Icons.Default.ViewInAr,
                 color = Color(0xFFEF4444)
             ),
             Flashcard(
                 id = 2,
-                questionEs = "Figura 3D con 8 vértices (esquinas) y 6 caras rectangulares.\n\n¡Es como una caja de zapatos!",
-                questionEn = "3D shape with 8 vertices (corners) and 6 rectangular faces.\n\nIt's like a shoebox!",
-                answerEs = "El Prisma Rectangular / Paralelepípedo",
-                answerEn = "The Rectangular Prism",
+                questionEs = "Figura 3D con 8 esquinas y 6 caras rectangulares.\n\n¡Es como una caja de zapatos!",
+                questionEn = "A 3D shape with 8 corners and 6 rectangle faces.\n\nIt's like a shoebox!",
+                answerEs = "¡Es un prisma rectangular!",
+                answerEn = "It's a rectangular prism!",
                 icon = Icons.Default.Inventory2,
                 color = Color(0xFF2563EB)
             ),
             Flashcard(
                 id = 3,
-                questionEs = "Tiene una base cuadrada plana abajo y sus lados terminan en una sola punta arriba.",
-                questionEn = "It has a flat square base at the bottom, and all its sides meet at a single point at the top.",
-                answerEs = "La Pirámide de base cuadrada",
-                answerEn = "The Square-based pyramid",
+                questionEs = "Un cuadrado abajo, y sus lados se juntan en una punta arriba.",
+                questionEn = "A square on the bottom, and its sides meet in a point on top.",
+                answerEs = "¡Es una pirámide de base cuadrada!",
+                answerEn = "It's a square pyramid!",
                 icon = Icons.Default.ChangeHistory,
                 color = Color(0xFF10B981)
             ),
             Flashcard(
                 id = 4,
-                questionEs = "Cuerpo redondo con dos bases circulares iguales y que puede rodar.\n\n¡Como una lata de jugo!",
-                questionEn = "Round solid with two equal circular bases that can roll.\n\nJust like a can of juice!",
-                answerEs = "El Cilindro",
-                answerEn = "The Cylinder",
+                questionEs = "Figura 3D redonda con un círculo en cada lado.\n\n¡Puede rodar, como una lata de jugo!",
+                questionEn = "A round 3D shape with a circle on each end.\n\nIt can roll, like a can of juice!",
+                answerEs = "¡Es un cilindro!",
+                answerEn = "It's a cylinder!",
                 icon = Icons.Default.LocalDrink,
                 color = Color(0xFFF59E0B)
             ),
             Flashcard(
                 id = 5,
-                questionEs = "¿Cómo se llaman las líneas formadas cuando dos caras de un cuerpo 3D se juntan?",
-                questionEn = "What do we call the lines formed when two faces of a 3D solid meet?",
-                answerEs = "Las Aristas",
-                answerEn = "The Edges",
+                questionEs = "¿Cómo se llaman las líneas donde se juntan 2 caras de una figura 3D?",
+                questionEn = "What do we call the lines where 2 faces of a 3D shape meet?",
+                answerEs = "¡Son las aristas!",
+                answerEn = "They're edges!",
                 icon = Icons.Default.Straighten,
                 color = Color(0xFF8B5CF6)
             ),
             Flashcard(
                 id = 6,
-                questionEs = "Polígono de 3 lados que tiene todos sus lados y ángulos iguales.",
-                questionEn = "A 3-sided polygon that has all of its sides and angles equal.",
-                answerEs = "El Triángulo Equilátero",
-                answerEn = "The Equilateral Triangle",
+                questionEs = "Triángulo con sus 3 lados iguales.",
+                questionEn = "A triangle with all 3 sides the same.",
+                answerEs = "¡Es un triángulo equilátero!",
+                answerEn = "It's an equilateral triangle!",
                 icon = Icons.Default.ChangeHistory,
                 color = Color(0xFFEC4899)
             ),
             Flashcard(
                 id = 7,
-                questionEs = "Triángulo que tiene exactamente dos lados iguales y uno diferente.",
-                questionEn = "A triangle that has exactly two equal sides and one different side.",
-                answerEs = "El Triángulo Isósceles",
-                answerEn = "The Isosceles Triangle",
+                questionEs = "Triángulo con 2 lados iguales y 1 diferente.",
+                questionEn = "A triangle with 2 sides the same and 1 different.",
+                answerEs = "¡Es un triángulo isósceles!",
+                answerEn = "It's an isosceles triangle!",
                 icon = Icons.Default.Architecture,
                 color = Color(0xFF06B6D4)
             ),
             Flashcard(
                 id = 8,
-                questionEs = "Triángulo con tres lados de diferentes medidas.",
-                questionEn = "A triangle with three sides of completely different lengths.",
-                answerEs = "El Triángulo Escaleno",
-                answerEn = "The Scalene Triangle",
+                questionEs = "Triángulo con sus 3 lados de diferente medida.",
+                questionEn = "A triangle where every side is a different length.",
+                answerEs = "¡Es un triángulo escaleno!",
+                answerEn = "It's a scalene triangle!",
                 icon = Icons.Default.SquareFoot,
                 color = Color(0xFF14B8A6)
             ),
             Flashcard(
                 id = 9,
-                questionEs = "Cuadrilátero con 4 lados iguales, pero sus ángulos no son rectos.\n\n¡Parece un diamante!",
-                questionEn = "A quadrilateral with 4 equal sides, but its angles are not right angles.\n\nIt looks like a diamond!",
-                answerEs = "El Rombo",
-                answerEn = "The Rhombus",
+                questionEs = "Figura con 4 lados iguales que está inclinada.\n\n¡Parece un diamante!",
+                questionEn = "A shape with 4 equal sides that leans over.\n\nIt looks like a diamond!",
+                answerEs = "¡Es un rombo!",
+                answerEn = "It's a rhombus!",
                 icon = Icons.Default.Diamond,
                 color = Color(0xFFF43F5E)
             ),
             Flashcard(
                 id = 10,
-                questionEs = "Cuadrilátero con un solo par de lados paralelos.",
-                questionEn = "A quadrilateral with exactly one pair of parallel sides.",
-                answerEs = "El Trapecio",
-                answerEn = "The Trapezoid",
+                questionEs = "Figura de 4 lados, corta arriba y larga abajo.",
+                questionEn = "A 4-sided shape with a short top and a long bottom.",
+                answerEs = "¡Es un trapecio!",
+                answerEn = "It's a trapezoid!",
                 icon = Icons.Default.Category,
                 color = Color(0xFF84CC16)
             ),
             Flashcard(
                 id = 11,
-                questionEs = "Polígono regular con exactamente 5 lados y 5 ángulos iguales.",
-                questionEn = "A regular polygon with exactly 5 equal sides and 5 equal angles.",
-                answerEs = "El Pentágono",
-                answerEn = "The Pentagon",
+                questionEs = "Figura con 5 lados iguales.\n\n¡Parece una casita!",
+                questionEn = "A shape with 5 equal sides.\n\nIt looks like a little house!",
+                answerEs = "¡Es un pentágono!",
+                answerEn = "It's a pentagon!",
                 icon = Icons.Default.Pentagon,
                 color = Color(0xFF6366F1)
             ),
             Flashcard(
                 id = 12,
-                questionEs = "Cuerpo 3D con 2 bases triangulares iguales y 3 caras laterales rectangulares.\n\n¡Como una tienda de campaña!",
-                questionEn = "A 3D solid with 2 identical triangular bases and 3 rectangular side faces.\n\nJust like a camping tent!",
-                answerEs = "El Prisma Triangular",
-                answerEn = "The Triangular Prism",
+                questionEs = "Figura 3D con 2 triángulos y 3 rectángulos.\n\n¡Como una casa de campaña!",
+                questionEn = "A 3D shape with 2 triangles and 3 rectangles.\n\nLike a camping tent!",
+                answerEs = "¡Es un prisma triangular!",
+                answerEn = "It's a triangular prism!",
                 icon = Icons.Default.Terrain,
                 color = Color(0xFF10B981)
             ),
             Flashcard(
                 id = 13,
-                questionEs = "Cuerpo 3D con 4 caras triangulares en total, 4 vértices y 6 aristas.\n\n¡También se le llama tetraedro!",
-                questionEn = "A 3D solid with 4 triangular faces in total, 4 vertices, and 6 edges.\n\nAlso known as a tetrahedron!",
-                answerEs = "La Pirámide de base triangular",
-                answerEn = "The Triangular Pyramid",
+                questionEs = "Figura 3D hecha de 4 triángulos.\n\nTiene 4 esquinas y 6 aristas.",
+                questionEn = "A 3D shape made of 4 triangles.\n\nIt has 4 corners and 6 edges.",
+                answerEs = "¡Es una pirámide de base triangular!",
+                answerEn = "It's a triangular pyramid!",
                 icon = Icons.Default.ChangeHistory,
                 color = Color(0xFFEF4444)
             )
@@ -273,7 +273,7 @@ fun FlashcardsScreen(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (isSpanish) "Anterior" else "Back",
+                    text = if (isSpanish) "Atrás" else "Back",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -444,12 +444,12 @@ fun CardSideContent(
             ) {
                 Icon(
                     imageVector = Icons.Default.Loop,
-                    contentDescription = if (isSpanish) "Girar" else "Flip",
+                    contentDescription = if (isSpanish) "¡Toca para voltear!" else "Tap to flip!",
                     tint = smallTextColor,
                     modifier = Modifier.size(20.dp)
                 )
                 Text(
-                    text = if (isSpanish) "¡Voltear!" else "Flip over!",
+                    text = if (isSpanish) "¡Toca para voltear!" else "Tap to flip!",
                     style = MaterialTheme.typography.titleSmall,
                     color = smallTextColor
                 )

@@ -56,8 +56,8 @@ sealed class ProgressionData(
         flatEn = "Square",
         solidEs = "Cubo",
         solidEn = "Cube",
-        explanationEs = "Si juntas 6 cuadrados planos como si fueran paredes, ¡creas un cubo en 3D!",
-        explanationEn = "If you put 6 flat squares together like walls, you create a 3D cube!",
+        explanationEs = "¡Junta 6 cuadrados como si fueran paredes y te sale un cubo!",
+        explanationEn = "Put 6 squares together like walls, and you get a cube!",
         color2D = Color(0xFFFF8A65), // Pastel orange
         color3D = Color(0xFFEF4444)  // Bold red-orange
     )
@@ -66,10 +66,10 @@ sealed class ProgressionData(
         id = "rect_to_prism",
         flatEs = "Rectángulo",
         flatEn = "Rectangle",
-        solidEs = "Prisma rectangular / Paralelepípedo",
+        solidEs = "Prisma rectangular",
         solidEn = "Rectangular prism",
-        explanationEs = "¡Usa rectángulos planos para hacer una caja larga en 3D con esquinas rectas!",
-        explanationEn = "Use flat rectangles to build a long 3D box with straight corners!",
+        explanationEs = "¡Con rectángulos armas una caja larga en 3D!",
+        explanationEn = "Use rectangles to build a long 3D box!",
         color2D = Color(0xFF4FC3F7), // Pastel blue
         color3D = Color(0xFF2563EB)  // Bold blue
     )
@@ -80,8 +80,8 @@ sealed class ProgressionData(
         flatEn = "Triangle",
         solidEs = "Prisma Triangular",
         solidEn = "Triangular Prism",
-        explanationEs = "Dos bases triangulares y lados rectangulares forman un prisma. ¡Como un tobogán!",
-        explanationEn = "Two triangular bases and rectangular sides make this prism. Like a playground slide!",
+        explanationEs = "2 triángulos y 3 rectángulos forman este prisma. ¡Como una resbaladilla!",
+        explanationEn = "2 triangles and 3 rectangles make this prism. Like a slide at the park!",
         color2D = Color(0xFF81C784), // Pastel green
         color3D = Color(0xFF10B981)  // Bold green
     )
@@ -92,8 +92,8 @@ sealed class ProgressionData(
         flatEn = "Circle",
         solidEs = "Cilindro",
         solidEn = "Cylinder",
-        explanationEs = "Estira un círculo hacia arriba y obtendrás un cilindro redondo. ¡Como una lata de refresco!",
-        explanationEn = "Stretch a flat circle upwards to make a round cylinder. Just like a soda can!",
+        explanationEs = "Estira un círculo hacia arriba y te sale un cilindro. ¡Como una lata de refresco!",
+        explanationEn = "Stretch a circle up, and you get a cylinder. Just like a soda can!",
         color2D = Color(0xFFFFD54F), // Pastel yellow
         color3D = Color(0xFFF59E0B)  // Bold amber
     )
@@ -115,134 +115,134 @@ val polygons2DList = listOf(
     Polygon2DData(
         id = "equilateral_tri",
         categoryEs = "Triángulos (3 lados)",
-        categoryEn = "Triangles (3-sides)",
+        categoryEn = "Triangles (3 sides)",
         nameEs = "Triángulo Equilátero",
         nameEn = "Equilateral Triangle",
-        descEs = "¡Tiene tres lados exactamente iguales! Es un polígono regular de simetría perfecta.",
-        descEn = "It has three exactly equal sides! It's a regular polygon with perfect symmetry.",
+        descEs = "¡Sus 3 lados miden lo mismo!",
+        descEn = "All 3 sides are the same length!",
         color = Color(0xFFEF4444)
     ),
     Polygon2DData(
         id = "isosceles_tri",
         categoryEs = "Triángulos (3 lados)",
-        categoryEn = "Triangles (3-sides)",
+        categoryEn = "Triangles (3 sides)",
         nameEs = "Triángulo Isósceles",
         nameEn = "Isosceles Triangle",
-        descEs = "¡Tiene dos lados iguales y uno diferente! Como la forma de una rebanada de pizza.",
-        descEn = "It has two equal sides and one different side! Like the shape of a pizza slice.",
+        descEs = "2 lados son iguales y 1 es diferente. ¡Como una rebanada de pizza!",
+        descEn = "2 sides are the same and 1 is different. Like a slice of pizza!",
         color = Color(0xFFF59E0B)
     ),
     Polygon2DData(
         id = "scalene_tri",
         categoryEs = "Triángulos (3 lados)",
-        categoryEn = "Triangles (3-sides)",
+        categoryEn = "Triangles (3 sides)",
         nameEs = "Triángulo Escaleno",
         nameEn = "Scalene Triangle",
-        descEs = "¡Tiene sus tres lados completamente diferentes! Ninguno mide lo mismo.",
-        descEn = "It has three completely different sides! None of them measure the same.",
+        descEs = "Sus 3 lados son diferentes. ¡Ninguno mide igual!",
+        descEn = "All 3 sides are different. None of them match!",
         color = Color(0xFF10B981)
     ),
     // Quadrilaterals
     Polygon2DData(
         id = "square",
         categoryEs = "Cuadriláteros (4 lados)",
-        categoryEn = "Quadrilaterals (4-sides)",
+        categoryEn = "Quadrilaterals (4 sides)",
         nameEs = "Cuadrado",
         nameEn = "Square",
-        descEs = "¡Tiene cuatro lados iguales y cuatro ángulos rectos perfectos de 90 grados!",
-        descEn = "It has four equal sides and four perfect 90-degree right angles!",
+        descEs = "¡4 lados iguales y 4 esquinas rectas, como la de una hoja!",
+        descEn = "4 equal sides and 4 square corners!",
         color = Color(0xFF3B82F6)
     ),
     Polygon2DData(
         id = "rectangle",
         categoryEs = "Cuadriláteros (4 lados)",
-        categoryEn = "Quadrilaterals (4-sides)",
+        categoryEn = "Quadrilaterals (4 sides)",
         nameEs = "Rectángulo",
         nameEn = "Rectangle",
-        descEs = "Cuatro lados paralelos dos a dos, opuestos de la misma medida con esquinas rectas.",
-        descEn = "Four sides parallel two-by-two, opposite sides are equal with straight corners.",
+        descEs = "2 lados largos, 2 cortos y 4 esquinas rectas. ¡Como una puerta!",
+        descEn = "2 long sides, 2 short sides and 4 square corners. Like a door!",
         color = Color(0xFF6366F1)
     ),
     Polygon2DData(
         id = "rhombus",
         categoryEs = "Cuadriláteros (4 lados)",
-        categoryEn = "Quadrilaterals (4-sides)",
+        categoryEn = "Quadrilaterals (4 sides)",
         nameEs = "Rombo",
         nameEn = "Rhombus",
-        descEs = "¡Tiene cuatro lados iguales pero esquinas inclinadas, como una cometa voladora!",
-        descEn = "It has four equal sides but tilted corners, just like a flying kite!",
+        descEs = "4 lados iguales, pero está inclinado. ¡Como un papalote!",
+        descEn = "4 equal sides, but it leans over. Like a kite!",
         color = Color(0xFF8B5CF6)
     ),
     Polygon2DData(
         id = "trapezoid",
         categoryEs = "Cuadriláteros (4 lados)",
-        categoryEn = "Quadrilaterals (4-sides)",
+        categoryEn = "Quadrilaterals (4 sides)",
         nameEs = "Trapecio",
         nameEn = "Trapezoid",
-        descEs = "Tiene solamente un par de lados paralelos. ¡Se parece a la forma de una falda!",
-        descEn = "It has only one pair of parallel sides. It resembles the shape of a skirt!",
+        descEs = "Corto arriba, largo abajo y con lados inclinados. ¡Como una falda!",
+        descEn = "A short top, a long bottom and slanted sides. Like a skirt!",
         color = Color(0xFFEC4899)
     ),
     Polygon2DData(
         id = "parallelogram",
         categoryEs = "Cuadriláteros (4 lados)",
-        categoryEn = "Quadrilaterals (4-sides)",
+        categoryEn = "Quadrilaterals (4 sides)",
         nameEs = "Paralelogramo",
         nameEn = "Parallelogram",
-        descEs = "Tiene dos pares de lados paralelos paralelos. Es como un rectángulo inclinado.",
-        descEn = "It has two pairs of parallel sides. It is like a tilted rectangle.",
+        descEs = "¡Es como un rectángulo que se ladeó!",
+        descEn = "It's like a rectangle that's leaning over!",
         color = Color(0xFF14B8A6)
     ),
-    // Regular Polygons
+    // More sides
     Polygon2DData(
         id = "pentagon",
-        categoryEs = "Polígonos Regulares Superiores",
-        categoryEn = "Higher Regular Polygons",
+        categoryEs = "Con más lados",
+        categoryEn = "More sides",
         nameEs = "Pentágono",
         nameEn = "Pentagon",
-        descEs = "¡Un polígono regular de 5 lados iguales! Tiene la forma icónica de una casita.",
-        descEn = "A regular polygon with 5 equal sides! It has the iconic shape of a small house.",
+        descEs = "5 lados iguales. ¡Parece una casita!",
+        descEn = "5 equal sides. It looks like a little house!",
         color = Color(0xFF06B6D4)
     ),
     Polygon2DData(
         id = "hexagon",
-        categoryEs = "Polígonos Regulares Superiores",
-        categoryEn = "Higher Regular Polygons",
+        categoryEs = "Con más lados",
+        categoryEn = "More sides",
         nameEs = "Hexágono",
         nameEn = "Hexagon",
-        descEs = "¡Un polígono regular de 6 lados iguales! Es la forma de un panal de abejas.",
-        descEn = "A regular polygon with 6 equal sides! It is the shape of a honeycomb cell.",
+        descEs = "6 lados iguales. ¡Las abejas hacen su panal con esta forma!",
+        descEn = "6 equal sides. Bees build their honeycomb with this shape!",
         color = Color(0xFFF43F5E)
     ),
     Polygon2DData(
         id = "octagon",
-        categoryEs = "Polígonos Regulares Superiores",
-        categoryEn = "Higher Regular Polygons",
+        categoryEs = "Con más lados",
+        categoryEn = "More sides",
         nameEs = "Octágono",
         nameEn = "Octagon",
-        descEs = "¡Un polígono regular de 8 lados iguales! Es la forma de una señal de Stop en la calle.",
-        descEn = "A regular polygon with 8 equal sides! It is the shape of a street Stop sign.",
+        descEs = "8 lados iguales. ¡Es la forma de la señal de alto!",
+        descEn = "8 equal sides. It's the shape of a stop sign!",
         color = Color(0xFF84CC16)
     ),
-    // Curves
+    // Round shapes
     Polygon2DData(
         id = "circle",
-        categoryEs = "Figuras curvas",
-        categoryEn = "Curved Shapes",
+        categoryEs = "Figuras redondas",
+        categoryEn = "Round shapes",
         nameEs = "Círculo",
         nameEn = "Circle",
-        descEs = "¡Perfectamente redondo! Todos sus puntos están a la misma distancia del centro.",
-        descEn = "Perfectly round! All of its points are at the same distance from the center.",
+        descEs = "¡Bien redondito! Todos sus puntos están igual de lejos del centro.",
+        descEn = "Perfectly round! Every point is the same distance from the middle.",
         color = Color(0xFF10B981)
     ),
     Polygon2DData(
         id = "oval_ellipse",
-        categoryEs = "Figuras curvas",
-        categoryEn = "Curved Shapes",
-        nameEs = "Óvalo / Elipse",
-        nameEn = "Oval / Ellipse",
-        descEs = "¡Es como un círculo estirado! Tiene la forma de un huevo o de un balón de fútbol.",
-        descEn = "It's like a stretched circle! It has the shape of an egg or a football.",
+        categoryEs = "Figuras redondas",
+        categoryEn = "Round shapes",
+        nameEs = "Óvalo",
+        nameEn = "Oval",
+        descEs = "Es como un círculo estirado. ¡Tiene forma de huevo!",
+        descEn = "It's like a stretched circle. It's shaped like an egg!",
         color = Color(0xFFEAB308)
     )
 )
@@ -301,7 +301,7 @@ fun DictionaryScreen(
                 modifier = Modifier.testTag("subtab_2d_polygons")
             ) {
                 Text(
-                    text = if (isSpanish) "Figuras planas 2D" else "2D Flat",
+                    text = if (isSpanish) "Planas 2D" else "2D Flat",
                     style = MaterialTheme.typography.labelMedium
                 )
             }
@@ -317,7 +317,7 @@ fun DictionaryScreen(
                 modifier = Modifier.testTag("subtab_3d_solid")
             ) {
                 Text(
-                    text = if (isSpanish) "Cuerpos 3D" else "3D Solid",
+                    text = if (isSpanish) "Figuras 3D" else "3D Solid",
                     style = MaterialTheme.typography.labelMedium
                 )
             }
@@ -510,7 +510,7 @@ fun DictionaryCard(
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
-                        text = if (isSpanish) "2D Plano" else "2D Flat",
+                        text = if (isSpanish) "Plana 2D" else "2D Flat",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -533,12 +533,12 @@ fun DictionaryCard(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = "Grows to",
+                        contentDescription = if (isSpanish) "Se vuelve" else "Turns into",
                         tint = textColor3D,
                         modifier = Modifier.size(24.dp)
                     )
                     Text(
-                        text = if (isSpanish) "¡Crece!" else "Grows!",
+                        text = if (isSpanish) "Se vuelve" else "Turns into",
                         style = MaterialTheme.typography.labelMedium,
                         color = textColor3D
                     )
@@ -550,7 +550,7 @@ fun DictionaryCard(
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
-                        text = if (isSpanish) "3D Sólido" else "3D Solid",
+                        text = if (isSpanish) "Figura 3D" else "3D Solid",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -585,7 +585,7 @@ fun DictionaryCard(
                     .padding(horizontal = 16.dp)
             ) {
                 Text(
-                    text = if (isSpanish) "¿Cómo se forma?" else "How is it made?",
+                    text = if (isSpanish) "¿Cómo se hace?" else "How is it made?",
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )

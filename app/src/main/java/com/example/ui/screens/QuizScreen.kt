@@ -73,101 +73,101 @@ fun QuizScreen(
             ),
             QuizQuestion(
                 id = 2,
-                textEs = "¿Cuál es la figura plana (2D) que se estira para formar un cilindro?",
-                textEn = "Which flat shape (2D) is stretched to make a cylinder?",
+                textEs = "¿Qué figura plana forma un cilindro si la estiras hacia arriba?",
+                textEn = "Which flat shape makes a cylinder when you stretch it up?",
                 optionsEs = listOf("Un círculo", "Un cuadrado", "Un triángulo"),
                 optionsEn = listOf("A circle", "A square", "A triangle"),
                 correctIndex = 0,
-                explanationEs = "¡Un círculo plano al tomar volumen se convierte en cilindro redondo!",
-                explanationEn = "A flat circle gains volume to become a round cylinder!"
+                explanationEs = "¡Si estiras un círculo hacia arriba, se vuelve un cilindro!",
+                explanationEn = "Stretch a circle up, and you get a cylinder!"
             ),
             QuizQuestion(
                 id = 3,
-                textEs = "¿Cuántas caras (superficies planas) tiene un prisma rectangular?",
-                textEn = "How many faces (flat surfaces) does a rectangular prism have?",
+                textEs = "¿Cuántas caras (lados planos) tiene un prisma rectangular?",
+                textEn = "How many faces (flat sides) does a rectangular prism have?",
                 optionsEs = listOf("4 caras", "6 caras", "8 caras"),
                 optionsEn = listOf("4 faces", "6 faces", "8 faces"),
                 correctIndex = 1,
-                explanationEs = "¡Tiene 6 caras, igual que una caja de zapatos o un cubo largo!",
-                explanationEn = "It has 6 faces, just like a shoe box or a long cube!"
+                explanationEs = "¡Tiene 6 caras, como una caja de zapatos!",
+                explanationEn = "It has 6 faces, just like a shoebox!"
             ),
             QuizQuestion(
                 id = 4,
-                textEs = "Si juntas 1 base cuadrada abajo y 4 caras triangulares en los lados, ¿qué figura construyes?",
-                textEn = "If you join 1 square base at the bottom and 4 triangular faces on the sides, what shape do you build?",
+                textEs = "Un cuadrado abajo y 4 triángulos a los lados. ¿Qué figura es?",
+                textEn = "A square on the bottom and 4 triangles on the sides. What shape is it?",
                 optionsEs = listOf("Un cubo", "Una pirámide", "Un prisma rectangular"),
                 optionsEn = listOf("A cube", "A pyramid", "A rectangular prism"),
                 correctIndex = 1,
-                explanationEs = "¡Muy bien! Se forma una pirámide de base cuadrada que termina en punta arriba.",
-                explanationEn = "Correct! It forms a square-based pyramid that points up at the top."
+                explanationEs = "¡Es una pirámide de base cuadrada, con punta arriba!",
+                explanationEn = "It's a square pyramid, with a point on top!"
             ),
             QuizQuestion(
                 id = 5,
-                textEs = "¿Qué es una arista en un cuerpo geométrico?",
-                textEn = "What is an edge in a 3D geometric solid?",
+                textEs = "¿Qué es una arista en una figura 3D?",
+                textEn = "What is an edge on a 3D shape?",
                 optionsEs = listOf(
-                    "Una de las superficies planas",
-                    "La esquina donde se juntan los puntos",
-                    "La línea donde se unen dos caras"
+                    "Una de las partes planas",
+                    "Una esquina",
+                    "La línea donde se juntan 2 caras"
                 ),
                 optionsEn = listOf(
-                    "One of the flat surfaces",
-                    "The corner where points meet",
-                    "The line where two faces meet"
+                    "One of the flat parts",
+                    "A corner",
+                    "The line where 2 faces meet"
                 ),
                 correctIndex = 2,
-                explanationEs = "¡Una arista es la línea de borde donde se conectan dos caras!",
-                explanationEn = "An edge is the border line where two faces connect!"
+                explanationEs = "¡Una arista es la línea donde se juntan 2 caras!",
+                explanationEn = "An edge is the line where 2 faces meet!"
             ),
             QuizQuestion(
                 id = 6,
-                textEs = "¿Cuántas caras tiene un prisma triangular en total?",
-                textEn = "How many faces does a triangular prism have in total?",
+                textEs = "¿Cuántas caras tiene un prisma triangular?",
+                textEn = "How many faces does a triangular prism have?",
                 optionsEs = listOf("3 caras", "5 caras", "6 caras"),
                 optionsEn = listOf("3 faces", "5 faces", "6 faces"),
                 correctIndex = 1,
-                explanationEs = "¡Tiene 5 caras en total (2 bases triangulares y 3 caras rectangulares a los lados)!",
-                explanationEn = "It has 5 faces in total (2 triangular bases and 3 rectangular side faces)!"
+                explanationEs = "¡Tiene 5 caras: 2 triángulos y 3 rectángulos!",
+                explanationEn = "It has 5 faces: 2 triangles and 3 rectangles!"
             ),
             QuizQuestion(
                 id = 7,
-                textEs = "¿Cuántos vértices tiene una pirámide de base triangular (tetraedro)?",
-                textEn = "How many vertices does a triangular pyramid (tetrahedron) have?",
+                textEs = "¿Cuántos vértices (esquinas) tiene una pirámide de base triangular?",
+                textEn = "How many vertices (corners) does a triangular pyramid have?",
                 optionsEs = listOf("4 vértices", "5 vértices", "6 vértices"),
                 optionsEn = listOf("4 vertices", "5 vertices", "6 vertices"),
                 correctIndex = 0,
-                explanationEs = "¡Tiene 4 vértices en total (3 en la base triangular y 1 arriba en la punta)!",
-                explanationEn = "It has 4 vertices in total (3 at the triangular base and 1 at the top apex)!"
+                explanationEs = "¡Tiene 4: 3 abajo y 1 en la punta!",
+                explanationEn = "It has 4: 3 on the bottom and 1 on top!"
             ),
             QuizQuestion(
                 id = 8,
-                textEs = "¿Cómo se le llama a un triángulo con exactamente dos lados iguales y uno diferente?",
-                textEn = "What is a triangle with exactly two equal sides and one different side called?",
+                textEs = "¿Cómo se llama el triángulo que tiene 2 lados iguales?",
+                textEn = "What do we call a triangle with 2 equal sides?",
                 optionsEs = listOf("Equilátero", "Isósceles", "Escaleno"),
                 optionsEn = listOf("Equilateral", "Isosceles", "Scalene"),
                 correctIndex = 1,
-                explanationEs = "¡Un triángulo con dos lados iguales es un triángulo isósceles!",
-                explanationEn = "A triangle with two equal sides is an isosceles triangle!"
+                explanationEs = "¡El triángulo con 2 lados iguales es el isósceles!",
+                explanationEn = "A triangle with 2 equal sides is isosceles!"
             ),
             QuizQuestion(
                 id = 9,
-                textEs = "¿Cómo se le llama al polígono regular que tiene exactamente 5 lados iguales?",
-                textEn = "What is a regular polygon with exactly 5 equal sides called?",
+                textEs = "¿Cómo se llama la figura que tiene 5 lados iguales?",
+                textEn = "What do we call a shape with 5 equal sides?",
                 optionsEs = listOf("Pentágono", "Hexágono", "Octágono"),
                 optionsEn = listOf("Pentagon", "Hexagon", "Octagon"),
                 correctIndex = 0,
-                explanationEs = "¡Un polígono de 5 lados se llama pentágono!",
-                explanationEn = "A 5-sided polygon is called a pentagon!"
+                explanationEs = "¡La figura de 5 lados es el pentágono!",
+                explanationEn = "A shape with 5 sides is a pentagon!"
             ),
             QuizQuestion(
                 id = 10,
-                textEs = "¿Cuál cuadrilátero tiene 4 lados iguales pero sus ángulos interiores no son rectos (diamante)?",
-                textEn = "Which quadrilateral has 4 equal sides but its interior angles are not right angles (diamond shape)?",
+                textEs = "¿Qué figura tiene 4 lados iguales pero está inclinada, como un diamante?",
+                textEn = "Which shape has 4 equal sides but leans over, like a diamond?",
                 optionsEs = listOf("Rectángulo", "Rombo", "Trapecio"),
                 optionsEn = listOf("Rectangle", "Rhombus", "Trapezoid"),
                 correctIndex = 1,
-                explanationEs = "¡Es el rombo! Tiene todos sus lados de la misma medida, como un diamante.",
-                explanationEn = "It's the rhombus! It has equal sides, like a diamond."
+                explanationEs = "¡Es el rombo! Todos sus lados miden lo mismo, como un diamante.",
+                explanationEn = "It's a rhombus! All its sides are the same, like a diamond."
             )
         )
     }
@@ -339,9 +339,9 @@ fun QuizScreen(
                             )
                             Text(
                                 text = if (isUserCorrect) {
-                                    if (isSpanish) "¡Excelente!" else "Excellent!"
+                                    if (isSpanish) "¡Le atinaste!" else "You got it!"
                                 } else {
-                                    if (isSpanish) "Recuerda:" else "Tip:"
+                                    if (isSpanish) "¡Casi! Mira:" else "Almost! Look:"
                                 },
                                 style = MaterialTheme.typography.titleSmall,
                                 color = if (isUserCorrect) GeoGreenStrong else MaterialTheme.colorScheme.primary
@@ -390,11 +390,11 @@ fun QuizScreen(
                     .testTag("quiz_action_button")
             ) {
                 val actionText = if (!isAnswerSubmitted) {
-                    if (isSpanish) "Comprobar Respuesta" else "Check Answer"
+                    if (isSpanish) "Revisar" else "Check"
                 } else if (currentQuestionIndex < questions.size - 1) {
-                    if (isSpanish) "Siguiente Pregunta" else "Next Question"
+                    if (isSpanish) "Siguiente pregunta" else "Next question"
                 } else {
-                    if (isSpanish) "Ver Resultados" else "View Results"
+                    if (isSpanish) "Ver mi resultado" else "See my score"
                 }
                 Text(
                     text = actionText,
@@ -453,7 +453,7 @@ fun QuizScreen(
 
                     // Score Title
                     Text(
-                        text = if (isSpanish) "¡Gran trabajo!" else "Great job!",
+                        text = if (isSpanish) "¡Muy bien!" else "Great job!",
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
@@ -470,10 +470,10 @@ fun QuizScreen(
                     // Fun response message
                     Text(
                         text = when {
-                            score == 10 -> if (isSpanish) "¡Eres un pro de la geometría! ¡Te sacaste un diez!" else "You are a geometry expert! Excellent!"
-                            score >= 8 -> if (isSpanish) "¡Casi perfecto! ¡Vas con todo, súper bien!" else "Almost perfect! Keep going, you're doing great!"
-                            score >= 6 -> if (isSpanish) "¡Súper bien hecho! ¡Aprendiste un montón hoy!" else "Well done! You've learned a lot today!"
-                            else -> if (isSpanish) "¡Sigue practicando! ¡A la próxima te sale de diez!" else "Keep practicing! With practice you will be the best!"
+                            score == 10 -> if (isSpanish) "¡Te sacaste un diez! ¡Eres un pro de las figuras!" else "10 out of 10! You're a shape pro!"
+                            score >= 8 -> if (isSpanish) "¡Casi perfecto! ¡Vas súper bien!" else "So close to perfect! Great work!"
+                            score >= 6 -> if (isSpanish) "¡Bien hecho! ¡Hoy aprendiste un montón!" else "Nice job! You learned a lot today!"
+                            else -> if (isSpanish) "¡Sigue practicando! ¡A la próxima te sale!" else "Keep practicing! You'll get it next time!"
                         },
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -495,7 +495,7 @@ fun QuizScreen(
                             modifier = Modifier.size(22.dp)
                         )
                         Text(
-                            text = if (isSpanish) "Tus Insignias de la Sesión" else "Your Session Badges",
+                            text = if (isSpanish) "Insignias que ganaste" else "Badges you earned",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -506,7 +506,7 @@ fun QuizScreen(
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.Top
                     ) {
                         // Badge 1: 3D Explorer
                         val isExp = com.example.ui.AchievementManager.hasExploredAll()
@@ -514,34 +514,38 @@ fun QuizScreen(
                             iconPainter = rememberVectorPainter(Icons.Default.Explore),
                             title = if (isSpanish) "Explorador" else "Explorer",
                             isUnlocked = isExp,
-                            color = Color(0xFFCD7F32) // Bronze
+                            color = Color(0xFFCD7F32), // Bronze
+                            modifier = Modifier.weight(1f)
                         )
 
-                        // Badge 2: Card Wise
+                        // Badge 2: Card Master
                         val isFlip = com.example.ui.AchievementManager.hasFlippedAll()
                         ResultsBadgeItem(
                             iconPainter = rememberVectorPainter(Icons.Default.Style),
-                            title = if (isSpanish) "Sabio" else "Card Wise",
+                            title = if (isSpanish) "Maestro de tarjetas" else "Card Master",
                             isUnlocked = isFlip,
-                            color = Color(0xFF64748B) // Silver
+                            color = Color(0xFF64748B), // Silver
+                            modifier = Modifier.weight(1f)
                         )
 
                         // Badge 3: Super Star (on this quiz attempt)
                         val isStar = score >= 8
                         ResultsBadgeItem(
                             iconPainter = rememberVectorPainter(Icons.Default.Star),
-                            title = if (isSpanish) "Estrella" else "Super Star",
+                            title = if (isSpanish) "Súper estrella" else "Super Star",
                             isUnlocked = isStar,
-                            color = Color(0xFFF59E0B) // Gold
+                            color = Color(0xFFF59E0B), // Gold
+                            modifier = Modifier.weight(1f)
                         )
 
-                        // Badge 4: Perfect score
+                        // Badge 4: Shape Wizard (Perfect score)
                         val isPerfect = score == 10
                         ResultsBadgeItem(
                             iconPainter = painterResource(R.drawable.ic_social_leaderboard),
-                            title = if (isSpanish) "Mago" else "Wizard",
+                            title = if (isSpanish) "Mago de las figuras" else "Shape Wizard",
                             isUnlocked = isPerfect,
-                            color = Color(0xFF0EA5E9) // Diamond Blue
+                            color = Color(0xFF0EA5E9), // Diamond Blue
+                            modifier = Modifier.weight(1f)
                         )
                     }
 
@@ -563,12 +567,12 @@ fun QuizScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Reiniciar",
+                            contentDescription = if (isSpanish) "Jugar otra vez" else "Play again",
                             modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (isSpanish) "Volver a Intentar" else "Try Again",
+                            text = if (isSpanish) "Jugar otra vez" else "Play again",
                             style = MaterialTheme.typography.labelLarge
                         )
                     }
@@ -583,12 +587,13 @@ fun ResultsBadgeItem(
     iconPainter: Painter,
     title: String,
     isUnlocked: Boolean,
-    color: Color
+    color: Color,
+    modifier: Modifier = Modifier
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
-        modifier = Modifier.padding(4.dp)
+        modifier = modifier.padding(4.dp)
     ) {
         Box(
             modifier = Modifier
@@ -632,7 +637,8 @@ fun ResultsBadgeItem(
         Text(
             text = title,
             style = MaterialTheme.typography.labelMedium,
-            color = if (isUnlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+            color = if (isUnlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
         )
     }
 }

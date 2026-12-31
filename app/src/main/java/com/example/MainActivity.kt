@@ -192,9 +192,9 @@ fun MainAppLayout() {
             topBar = {
                 val topBarTitle = when (selectedTab) {
                     "explorer" -> if (isSpanish) "Figuras 3D" else "3D Shapes"
-                    "dictionary" -> if (isSpanish) "De 2D a 3D" else "Flat to Solid"
+                    "dictionary" -> if (isSpanish) "De 2D a 3D" else "2D to 3D"
                     "flashcards" -> if (isSpanish) "Tarjetas" else "Flashcards"
-                    "quiz" -> if (isSpanish) "Prueba Rápida" else "Exit Ticket"
+                    "quiz" -> if (isSpanish) "Reto" else "Quiz"
                     else -> "GeoKids"
                 }
                 TopAppBar(
@@ -231,7 +231,7 @@ fun MainAppLayout() {
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.EmojiEvents,
-                                contentDescription = if (isSpanish) "Mis Logros" else "Achievements",
+                                contentDescription = if (isSpanish) "Mis insignias" else "My badges",
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -269,19 +269,19 @@ fun MainAppLayout() {
                                 modifier = Modifier.testTag("tab_explorer")
                             )
 
-                            // Tab 2: Flat to Solid
+                            // Tab 2: 2D to 3D
                             NavigationBarItem(
                                 selected = selectedTab == "dictionary",
                                 onClick = { selectedTab = "dictionary" },
                                 icon = {
                                     Icon(
                                         imageVector = if (selectedTab == "dictionary") Icons.Filled.Hexagon else Icons.Outlined.Hexagon,
-                                        contentDescription = "Flat to Solid"
+                                        contentDescription = if (isSpanish) "De 2D a 3D" else "2D to 3D"
                                     )
                                 },
                                 label = {
                                     Text(
-                                        text = if (isSpanish) "De 2D a 3D" else "Flat to Solid",
+                                        text = if (isSpanish) "De 2D a 3D" else "2D to 3D",
                                         style = MaterialTheme.typography.labelMedium,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
@@ -304,7 +304,7 @@ fun MainAppLayout() {
                                                 R.drawable.ic_cards_stack_outlined
                                             }
                                         ),
-                                        contentDescription = "Flashcards"
+                                        contentDescription = if (isSpanish) "Tarjetas" else "Flashcards"
                                     )
                                 },
                                 label = {
@@ -319,19 +319,19 @@ fun MainAppLayout() {
                                 modifier = Modifier.testTag("tab_flashcards")
                             )
 
-                            // Tab 4: Exit Ticket
+                            // Tab 4: Quiz
                             NavigationBarItem(
                                 selected = selectedTab == "quiz",
                                 onClick = { selectedTab = "quiz" },
                                 icon = {
                                     Icon(
                                         imageVector = if (selectedTab == "quiz") Icons.Filled.LocalActivity else Icons.Outlined.LocalActivity,
-                                        contentDescription = "Exit Ticket"
+                                        contentDescription = if (isSpanish) "Reto" else "Quiz"
                                     )
                                 },
                                 label = {
                                     Text(
-                                        text = if (isSpanish) "Prueba" else "Exit Ticket",
+                                        text = if (isSpanish) "Reto" else "Quiz",
                                         style = MaterialTheme.typography.labelMedium,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
@@ -473,11 +473,11 @@ private fun SettingsDrawerContent(
                 unselectedBadgeColor = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            // How does it work?
+            // How it works
             NavigationDrawerItem(
                 label = {
                     Text(
-                        text = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
+                        text = if (isSpanish) "¿Cómo se usa?" else "How it works",
                         style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
                     )
                 },
@@ -576,11 +576,11 @@ private fun SettingsDrawerContent(
             )
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Reset achievements
+            // Erase badges
             NavigationDrawerItem(
                 label = {
                     Text(
-                        text = if (isSpanish) "Reiniciar logros" else "Reset achievements",
+                        text = if (isSpanish) "Borrar insignias" else "Erase badges",
                         style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
                     )
                 },
@@ -649,9 +649,9 @@ private fun ParentsTeachersDialog(
         text = {
             Text(
                 text = if (isSpanish) {
-                    "GeoKids es una app bilingüe diseñada para ayudar a niñas y niños de primaria a explorar figuras geométricas en 2D y 3D, comprender vértices, aristas y caras, practicar vocabulario con tarjetas interactivas y reforzar lo aprendido con una prueba rápida."
+                    "GeoKids es una app bilingüe diseñada para ayudar a niñas y niños de primaria a explorar figuras geométricas en 2D y 3D, comprender vértices, aristas y caras, practicar vocabulario con tarjetas interactivas y reforzar lo aprendido con un reto."
                 } else {
-                    "GeoKids is a bilingual app designed to help elementary students explore 2D and 3D geometric shapes, understand vertices, edges, and faces, practice vocabulary with interactive flashcards, and check their progress with a quick exit ticket."
+                    "GeoKids is a bilingual app designed to help elementary students explore 2D and 3D geometric shapes, understand vertices, edges, and faces, practice vocabulary with interactive flashcards, and check their progress with a quick quiz."
                 },
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface
@@ -665,7 +665,7 @@ private fun ParentsTeachersDialog(
                     .testTag("dismiss_parents_dialog_button")
             ) {
                 Text(
-                    text = if (isSpanish) "¡Entendido!" else "Got it!",
+                    text = if (isSpanish) "¡Listo!" else "Got it!",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -685,7 +685,7 @@ private fun ResetAchievementsConfirmDialog(
         shape = MaterialTheme.shapes.extraLarge,
         title = {
             Text(
-                text = if (isSpanish) "¿Reiniciar logros?" else "Reset achievements?",
+                text = if (isSpanish) "¿Borrar todas tus insignias?" else "Erase all your badges?",
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -713,7 +713,7 @@ private fun ResetAchievementsConfirmDialog(
                     .testTag("confirm_reset_achievements_button")
             ) {
                 Text(
-                    text = if (isSpanish) "Reiniciar" else "Reset",
+                    text = if (isSpanish) "Borrar" else "Erase",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -726,7 +726,7 @@ private fun ResetAchievementsConfirmDialog(
                     .testTag("cancel_reset_achievements_button")
             ) {
                 Text(
-                    text = if (isSpanish) "Cancelar" else "Cancel",
+                    text = if (isSpanish) "Mejor no" else "Keep them",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -750,7 +750,7 @@ fun AchievementsDialog(
                     .testTag("dismiss_achievements_button")
             ) {
                 Text(
-                    text = if (isSpanish) "¡Excelente!" else "Awesome!",
+                    text = if (isSpanish) "¡Qué padre!" else "Awesome!",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -768,7 +768,7 @@ fun AchievementsDialog(
                     modifier = Modifier.size(26.dp)
                 )
                 Text(
-                    text = if (isSpanish) "Logros" else "Achievements",
+                    text = if (isSpanish) "Mis insignias" else "My badges",
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -804,9 +804,8 @@ fun AchievementsDialog(
                             .padding(12.dp),
                         horizontalAlignment = Alignment.Start
                     ) {
-                        val unlockedFormatted = unlockedCount.toString().padStart(2, '0')
                         Text(
-                            text = if (isSpanish) "¡Llevas $unlockedFormatted de 04 insignias!" else "You have $unlockedFormatted of 04 badges!",
+                            text = if (isSpanish) "¡Llevas $unlockedCount de 4 insignias!" else "You have $unlockedCount of 4 badges!",
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             textAlign = TextAlign.Start
@@ -828,36 +827,36 @@ fun AchievementsDialog(
 
                 AchievementCard(
                     iconPainter = rememberVectorPainter(Icons.Default.Explore),
-                    title = if (isSpanish) "Mente Curiosa" else "Curious Mind",
-                    req = if (isSpanish) "Explora todas las figuras en el Explorador 3D." else "Explore all shapes in the 3D Explorer.",
-                    desc = if (isSpanish) "¡Has observado de cerca todas las caras y vértices!" else "You have closely inspected all shapes!",
+                    title = if (isSpanish) "Explorador" else "Explorer",
+                    req = if (isSpanish) "Mira todas las figuras 3D." else "Look at every 3D shape.",
+                    desc = if (isSpanish) "¡Ya viste todas las figuras!" else "You checked out every shape!",
                     isUnlocked = exploredAll,
                     activeColor = Color(0xFFCD7F32)
                 )
 
                 AchievementCard(
                     iconPainter = rememberVectorPainter(Icons.Default.Style),
-                    title = if (isSpanish) "Sabio de Tarjetas" else "Card Wise",
-                    req = if (isSpanish) "Voltea 12 tarjetas en Tarjetas Pregunta." else "Flip 12 flashcards to study.",
-                    desc = if (isSpanish) "¡Leíste y aprendiste todas las preguntas secretas!" else "You read and learned all the secret questions!",
+                    title = if (isSpanish) "Maestro de tarjetas" else "Card Master",
+                    req = if (isSpanish) "Voltea las 13 tarjetas." else "Flip all 13 cards.",
+                    desc = if (isSpanish) "¡Volteaste todas las tarjetas!" else "You flipped every card!",
                     isUnlocked = flippedAll,
                     activeColor = Color(0xFF64748B)
                 )
 
                 AchievementCard(
                     iconPainter = rememberVectorPainter(Icons.Default.Star),
-                    title = if (isSpanish) "Súper Estrella" else "Super Star",
-                    req = if (isSpanish) "Saca 8 de 10 o más en la Prueba Rápida." else "Score 8 out of 10 or more in the Exit Ticket.",
-                    desc = if (isSpanish) "¡Demostraste un gran conocimiento geométrico!" else "You demonstrated great geometric knowledge!",
+                    title = if (isSpanish) "Súper estrella" else "Super Star",
+                    req = if (isSpanish) "Saca 8 o más en el Reto." else "Get 8 or more right in the Quiz.",
+                    desc = if (isSpanish) "¡Sí que sabes de figuras!" else "You really know your shapes!",
                     isUnlocked = hasHighQuiz,
                     activeColor = Color(0xFFF59E0B)
                 )
 
                 AchievementCard(
                     iconPainter = painterResource(R.drawable.ic_social_leaderboard),
-                    title = if (isSpanish) "Mago Geométrico" else "Geometry Wizard",
-                    req = if (isSpanish) "Puntuación perfecta de 10 de 10 en la Prueba Rápida." else "Get a perfect score of 10 out of 10 in the Exit Ticket.",
-                    desc = if (isSpanish) "¡Eres un experto total con visión espacial perfecta!" else "You are an expert with perfect spatial vision!",
+                    title = if (isSpanish) "Mago de las figuras" else "Shape Wizard",
+                    req = if (isSpanish) "Saca 10 de 10 en el Reto." else "Get all 10 right in the Quiz.",
+                    desc = if (isSpanish) "¡10 de 10! ¡Eres un mago de las figuras!" else "10 out of 10! You're a shape wizard!",
                     isUnlocked = hasPerfectQuiz,
                     activeColor = Color(0xFF0EA5E9)
                 )

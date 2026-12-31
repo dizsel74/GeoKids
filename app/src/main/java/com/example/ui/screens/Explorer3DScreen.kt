@@ -61,19 +61,19 @@ sealed class GeometricShape(
         vertices = 8,
         edges = 12,
         faces = 6,
-        descriptionEs = "¡Tiene 6 caras que son cuadrados perfectos iguales! Es como un dado de juego.",
-        descriptionEn = "It has 6 faces that are identical perfect squares! It's just like a playing die."
+        descriptionEs = "¡Tiene 6 caras y todas son cuadrados iguales! Como un dado.",
+        descriptionEn = "It has 6 faces, and they're all the same square. Just like a dice!"
     )
 
     object RectangularPrism : GeometricShape(
         id = "prism",
-        nameEs = "Prisma rectangular / Paralelepípedo",
+        nameEs = "Prisma rectangular",
         nameEn = "Rectangular prism",
         vertices = 8,
         edges = 12,
         faces = 6,
-        descriptionEs = "Tiene caras rectangulares. ¡Piensa en una caja de cereal o en tu libro favorito!",
-        descriptionEn = "It has rectangular faces. Think of a cereal box or your favorite book!"
+        descriptionEs = "Sus caras son rectángulos. ¡Piensa en una caja de cereal o en tu libro favorito!",
+        descriptionEn = "Its faces are rectangles. Think of a cereal box or your favorite book!"
     )
 
     object TriangularPrism : GeometricShape(
@@ -83,8 +83,8 @@ sealed class GeometricShape(
         vertices = 6,
         edges = 9,
         faces = 5,
-        descriptionEs = "¡Tiene 2 bases triangulares iguales y 3 caras laterales rectangulares! Como una tienda de campaña.",
-        descriptionEn = "It has 2 identical triangular bases and 3 rectangular side faces! Just like a camping tent."
+        descriptionEs = "¡Tiene 2 triángulos y 3 rectángulos! Como una casa de campaña.",
+        descriptionEn = "It has 2 triangles and 3 rectangles. Just like a camping tent!"
     )
 
     object Pyramid : GeometricShape(
@@ -94,8 +94,8 @@ sealed class GeometricShape(
         vertices = 5,
         edges = 8,
         faces = 5,
-        descriptionEs = "¡Tiene una base cuadrada abajo y sus lados terminan en una punta arriba (cúspide)!",
-        descriptionEn = "It has a square base at the bottom, and all its sides meet at a point (apex) at the top!"
+        descriptionEs = "¡Un cuadrado abajo, y sus lados se juntan en una punta arriba!",
+        descriptionEn = "A square on the bottom, and its sides meet in a point on top!"
     )
 
     object TriangularPyramid : GeometricShape(
@@ -105,8 +105,8 @@ sealed class GeometricShape(
         vertices = 4,
         edges = 6,
         faces = 4,
-        descriptionEs = "¡Tiene una base triangular abajo y 3 caras triangulares laterales! También se llama tetraedro.",
-        descriptionEn = "It has a triangular base at the bottom and 3 triangular sides! It is also known as a tetrahedron."
+        descriptionEs = "¡Un triángulo abajo y 3 triángulos a los lados!",
+        descriptionEn = "A triangle on the bottom and 3 triangles on the sides!"
     )
 
     object Cone : GeometricShape(
@@ -116,8 +116,8 @@ sealed class GeometricShape(
         vertices = 1,
         edges = 1,
         faces = 2,
-        descriptionEs = "¡Tiene 1 base plana circular abajo y 1 superficie curva que termina en una sola punta arriba (vértice)! Como un cono de helado o un gorro de fiesta.",
-        descriptionEn = "It has 1 flat circular base at the bottom and 1 curved surface that meets at a single tip (apex) at the top! Just like an ice cream cone or a party hat."
+        descriptionEs = "Un círculo plano abajo y un lado curvo que termina en punta. ¡Como un cono de helado o un gorrito de fiesta!",
+        descriptionEn = "A flat circle on the bottom and a curved side that ends in a point. Like an ice cream cone or a party hat!"
     )
 
     object Cylinder : GeometricShape(
@@ -127,8 +127,8 @@ sealed class GeometricShape(
         vertices = 0,
         edges = 2,
         faces = 3,
-        descriptionEs = "¡Tiene 2 caras planas circulares (bases) y 1 superficie curva a su alrededor! Como una lata de refresco.",
-        descriptionEn = "It has 2 flat circular faces (bases) and 1 curved surface around it! Just like a soda can."
+        descriptionEs = "¡2 círculos planos y 1 lado curvo alrededor! Como una lata de refresco.",
+        descriptionEn = "2 flat circles and 1 curved side all around. Just like a soda can!"
     )
 }
 
@@ -374,7 +374,7 @@ fun Explorer3DScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = if (isSpanish) "Elementos" else "Elements",
+                        text = if (isSpanish) "Partes" else "Parts",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -408,7 +408,7 @@ fun Explorer3DScreen(
                             count = selectedShape.edges,
                             labelEs = "Aristas",
                             labelEn = "Edges",
-                            subLabelEs = "Líneas",
+                            subLabelEs = "Bordes",
                             subLabelEn = "Lines",
                             isSelected = showEdges,
                             onToggle = { showEdges = it },
@@ -426,8 +426,8 @@ fun Explorer3DScreen(
                             count = selectedShape.faces,
                             labelEs = "Caras",
                             labelEn = "Faces",
-                            subLabelEs = "Lados",
-                            subLabelEn = "Sides",
+                            subLabelEs = "Lados planos",
+                            subLabelEn = "Flat sides",
                             isSelected = showFaces,
                             onToggle = { showFaces = it },
                             activeColor = Color(0xFF4E7DFF),
@@ -475,7 +475,7 @@ fun ExplorerHelpDialog(
         textContentColor = MaterialTheme.colorScheme.onSurface,
         title = {
             Text(
-                text = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
+                text = if (isSpanish) "¿Cómo se usa?" else "How it works",
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -485,15 +485,15 @@ fun ExplorerHelpDialog(
                 BulletPoint(
                     icon = Icons.Default.Autorenew,
                     iconTint = MaterialTheme.colorScheme.primary,
-                    textEs = "Gira con tu dedo: Arrastra tu dedo por el visor para girar el cuerpo en todas direcciones.",
-                    textEn = "Spin with your finger: Drag across the screen to rotate the shape in all directions.",
+                    textEs = "Gíralo: Desliza tu dedo sobre la figura para voltearla como quieras.",
+                    textEn = "Spin it: Slide your finger on the shape to turn it any way you want.",
                     isSpanish = isSpanish
                 )
                 BulletPoint(
                     icon = Icons.Default.Circle,
                     iconTint = Color(0xFFFF5A36),
-                    textEs = "Vértices: Son las 'esquinas' donde se juntan las líneas. ¡Se iluminan con esferas rojas!",
-                    textEn = "Vertices: These are the 'corners' where lines meet. They glow with red spheres!",
+                    textEs = "Vértices: Las esquinas donde se juntan las líneas. ¡Tienen bolitas rojas!",
+                    textEn = "Vertices: The corners where the lines meet. They have red dots!",
                     isSpanish = isSpanish
                 )
                 BulletPoint(
@@ -511,15 +511,15 @@ fun ExplorerHelpDialog(
                             )
                         }
                     },
-                    textEs = "Aristas: Son las 'líneas' o bordes que unen las esquinas. ¡Son líneas gruesas azul marino!",
-                    textEn = "Edges: These are the 'lines' or borders connecting corners. They are thick dark navy lines!",
+                    textEs = "Aristas: Las líneas que unen las esquinas. ¡Son líneas gruesas azul marino!",
+                    textEn = "Edges: The lines that connect the corners. They're thick, dark blue lines!",
                     isSpanish = isSpanish
                 )
                 BulletPoint(
                     icon = Icons.Default.Square,
                     iconTint = Color(0xFF4E7DFF),
-                    textEs = "Caras: Son las superficies planas de los lados de la figura. ¡Están pintadas de azul!",
-                    textEn = "Faces: These are the flat side surfaces of the shape. They are painted blue!",
+                    textEs = "Caras: Las partes planas de la figura. ¡Están pintadas de azul!",
+                    textEn = "Faces: The flat parts of the shape. They're painted blue!",
                     isSpanish = isSpanish
                 )
             }
@@ -530,7 +530,7 @@ fun ExplorerHelpDialog(
                 modifier = Modifier.height(48.dp)
             ) {
                 Text(
-                    text = if (isSpanish) "¡Entendido!" else "Got it!",
+                    text = if (isSpanish) "¡Listo!" else "Got it!",
                     style = MaterialTheme.typography.labelLarge
                 )
             }
