@@ -35,7 +35,11 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.example.ui.FeedbackManager
 
@@ -423,8 +427,25 @@ private fun CategoryAccordionCard(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
+                    val secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    val titleAnnotated = buildAnnotatedString {
+                        val parenIndex = categoryName.indexOf(" (")
+                        if (parenIndex >= 0) {
+                            append(categoryName.substring(0, parenIndex))
+                            withStyle(
+                                SpanStyle(
+                                    fontWeight = FontWeight.Normal,
+                                    color = secondaryColor
+                                )
+                            ) {
+                                append(categoryName.substring(parenIndex))
+                            }
+                        } else {
+                            append(categoryName)
+                        }
+                    }
                     Text(
-                        text = categoryName,
+                        text = titleAnnotated,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
