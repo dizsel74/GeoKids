@@ -1,44 +1,43 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
-import com.example.ui.theme.GeoBlue
-import com.example.ui.theme.GeoCard
-import com.example.ui.theme.GeoNavy
-import com.example.ui.theme.GeoNavyMuted
-import com.example.ui.theme.GeoOutline
-import com.example.ui.theme.GeoRedStrong
-import com.example.ui.theme.GeoSurface
 
 sealed class ProgressionData(
     val id: String,
@@ -115,8 +114,8 @@ val polygons2DList = listOf(
     // Triangles
     Polygon2DData(
         id = "equilateral_tri",
-        categoryEs = "Triángulos (Polígonos de 3 lados)",
-        categoryEn = "Triangles (3-sided Polygons)",
+        categoryEs = "Triángulos (3 lados)",
+        categoryEn = "Triangles (3-sides)",
         nameEs = "Triángulo Equilátero",
         nameEn = "Equilateral Triangle",
         descEs = "¡Tiene tres lados exactamente iguales! Es un polígono regular de simetría perfecta.",
@@ -125,8 +124,8 @@ val polygons2DList = listOf(
     ),
     Polygon2DData(
         id = "isosceles_tri",
-        categoryEs = "Triángulos (Polígonos de 3 lados)",
-        categoryEn = "Triangles (3-sided Polygons)",
+        categoryEs = "Triángulos (3 lados)",
+        categoryEn = "Triangles (3-sides)",
         nameEs = "Triángulo Isósceles",
         nameEn = "Isosceles Triangle",
         descEs = "¡Tiene dos lados iguales y uno diferente! Como la forma de una rebanada de pizza.",
@@ -135,8 +134,8 @@ val polygons2DList = listOf(
     ),
     Polygon2DData(
         id = "scalene_tri",
-        categoryEs = "Triángulos (Polígonos de 3 lados)",
-        categoryEn = "Triangles (3-sided Polygons)",
+        categoryEs = "Triángulos (3 lados)",
+        categoryEn = "Triangles (3-sides)",
         nameEs = "Triángulo Escaleno",
         nameEn = "Scalene Triangle",
         descEs = "¡Tiene sus tres lados completamente diferentes! Ninguno mide lo mismo.",
@@ -146,8 +145,8 @@ val polygons2DList = listOf(
     // Quadrilaterals
     Polygon2DData(
         id = "square",
-        categoryEs = "Cuadriláteros (Polígonos de 4 lados)",
-        categoryEn = "Quadrilaterals (4-sided Polygons)",
+        categoryEs = "Cuadriláteros (4 lados)",
+        categoryEn = "Quadrilaterals (4-sides)",
         nameEs = "Cuadrado",
         nameEn = "Square",
         descEs = "¡Tiene cuatro lados iguales y cuatro ángulos rectos perfectos de 90 grados!",
@@ -156,8 +155,8 @@ val polygons2DList = listOf(
     ),
     Polygon2DData(
         id = "rectangle",
-        categoryEs = "Cuadriláteros (Polígonos de 4 lados)",
-        categoryEn = "Quadrilaterals (4-sided Polygons)",
+        categoryEs = "Cuadriláteros (4 lados)",
+        categoryEn = "Quadrilaterals (4-sides)",
         nameEs = "Rectángulo",
         nameEn = "Rectangle",
         descEs = "Cuatro lados paralelos dos a dos, opuestos de la misma medida con esquinas rectas.",
@@ -166,8 +165,8 @@ val polygons2DList = listOf(
     ),
     Polygon2DData(
         id = "rhombus",
-        categoryEs = "Cuadriláteros (Polígonos de 4 lados)",
-        categoryEn = "Quadrilaterals (4-sided Polygons)",
+        categoryEs = "Cuadriláteros (4 lados)",
+        categoryEn = "Quadrilaterals (4-sides)",
         nameEs = "Rombo",
         nameEn = "Rhombus",
         descEs = "¡Tiene cuatro lados iguales pero esquinas inclinadas, como una cometa voladora!",
@@ -176,8 +175,8 @@ val polygons2DList = listOf(
     ),
     Polygon2DData(
         id = "trapezoid",
-        categoryEs = "Cuadriláteros (Polígonos de 4 lados)",
-        categoryEn = "Quadrilaterals (4-sided Polygons)",
+        categoryEs = "Cuadriláteros (4 lados)",
+        categoryEn = "Quadrilaterals (4-sides)",
         nameEs = "Trapecio",
         nameEn = "Trapezoid",
         descEs = "Tiene solamente un par de lados paralelos. ¡Se parece a la forma de una falda!",
@@ -186,8 +185,8 @@ val polygons2DList = listOf(
     ),
     Polygon2DData(
         id = "parallelogram",
-        categoryEs = "Cuadriláteros (Polígonos de 4 lados)",
-        categoryEn = "Quadrilaterals (4-sided Polygons)",
+        categoryEs = "Cuadriláteros (4 lados)",
+        categoryEn = "Quadrilaterals (4-sides)",
         nameEs = "Paralelogramo",
         nameEn = "Parallelogram",
         descEs = "Tiene dos pares de lados paralelos paralelos. Es como un rectángulo inclinado.",
@@ -228,8 +227,8 @@ val polygons2DList = listOf(
     // Curves
     Polygon2DData(
         id = "circle",
-        categoryEs = "Figuras con Curvas (No Polígonos)",
-        categoryEn = "Curved Shapes (Non-Polygons)",
+        categoryEs = "Figuras curvas",
+        categoryEn = "Curved Shapes",
         nameEs = "Círculo",
         nameEn = "Circle",
         descEs = "¡Perfectamente redondo! Todos sus puntos están a la misma distancia del centro.",
@@ -238,8 +237,8 @@ val polygons2DList = listOf(
     ),
     Polygon2DData(
         id = "oval_ellipse",
-        categoryEs = "Figuras con Curvas (No Polígonos)",
-        categoryEn = "Curved Shapes (Non-Polygons)",
+        categoryEs = "Figuras curvas",
+        categoryEn = "Curved Shapes",
         nameEs = "Óvalo / Elipse",
         nameEn = "Oval / Ellipse",
         descEs = "¡Es como un círculo estirado! Tiene la forma de un huevo o de un balón de fútbol.",
@@ -248,12 +247,14 @@ val polygons2DList = listOf(
     )
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DictionaryScreen(
     isSpanish: Boolean,
     modifier: Modifier = Modifier
 ) {
     var activeSubTab by remember { mutableStateOf("2d_polygons") } // "2d_polygons" or "2d_to_3d"
+    var expandedCategory by rememberSaveable { mutableStateOf<String?>(null) }
 
     val items = listOf(
         ProgressionData.SquareToCube,
@@ -272,7 +273,7 @@ fun DictionaryScreen(
         }
     }
 
-    val backgroundColor = GeoSurface
+    val backgroundColor = MaterialTheme.colorScheme.background
 
     Column(
         modifier = modifier
@@ -282,61 +283,42 @@ fun DictionaryScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Pill Sub-tab selector
+        // Segmented Sub-tab selector
         val context = LocalContext.current
         val view = LocalView.current
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(GeoCard, RoundedCornerShape(16.dp))
-                .border(1.5.dp, GeoOutline, RoundedCornerShape(16.dp))
-                .padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        SingleChoiceSegmentedButtonRow(
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Button(
+            SegmentedButton(
+                selected = activeSubTab == "2d_polygons",
                 onClick = {
                     if (activeSubTab != "2d_polygons") {
                         FeedbackManager.vibrateToggle(context, view)
                         activeSubTab = "2d_polygons"
                     }
                 },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (activeSubTab == "2d_polygons") GeoBlue else Color.Transparent,
-                    contentColor = if (activeSubTab == "2d_polygons") Color.White else GeoNavy
-                ),
-                elevation = if (activeSubTab == "2d_polygons") ButtonDefaults.buttonElevation(defaultElevation = 2.dp) else null,
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(vertical = 10.dp)
+                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                modifier = Modifier.testTag("subtab_2d_polygons")
             ) {
                 Text(
                     text = if (isSpanish) "Figuras planas 2D" else "2D Flat",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp,
-                    lineHeight = 19.sp
+                    style = MaterialTheme.typography.labelMedium
                 )
             }
-            Button(
+            SegmentedButton(
+                selected = activeSubTab == "2d_to_3d",
                 onClick = {
                     if (activeSubTab != "2d_to_3d") {
                         FeedbackManager.vibrateToggle(context, view)
                         activeSubTab = "2d_to_3d"
                     }
                 },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (activeSubTab == "2d_to_3d") GeoBlue else Color.Transparent,
-                    contentColor = if (activeSubTab == "2d_to_3d") Color.White else GeoNavy
-                ),
-                elevation = if (activeSubTab == "2d_to_3d") ButtonDefaults.buttonElevation(defaultElevation = 2.dp) else null,
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(vertical = 10.dp)
+                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                modifier = Modifier.testTag("subtab_3d_solid")
             ) {
                 Text(
                     text = if (isSpanish) "Cuerpos 3D" else "3D Solid",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp,
-                    lineHeight = 19.sp
+                    style = MaterialTheme.typography.labelMedium
                 )
             }
         }
@@ -347,26 +329,32 @@ fun DictionaryScreen(
                 .fillMaxWidth()
                 .weight(1f)
                 .testTag("dictionary_list"),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(bottom = 16.dp)
         ) {
             if (activeSubTab == "2d_polygons") {
-                // Group by categories and render them
-                val grouped = polygons2DList.groupBy { if (isSpanish) it.categoryEs else it.categoryEn }
-                grouped.forEach { (categoryName, shapeList) ->
-                    item {
-                        Text(
-                            text = categoryName,
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                color = GeoNavy
-                            ),
-                            modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
-                        )
+                val grouped = polygons2DList.groupBy { it.categoryEn }
+                items(
+                    items = grouped.entries.toList(),
+                    key = { it.key }
+                ) { (categoryKey, shapeList) ->
+                    val categoryName = if (isSpanish) {
+                        shapeList.first().categoryEs
+                    } else {
+                        shapeList.first().categoryEn
                     }
-                    items(shapeList) { shape ->
-                        Polygon2DCard(shape = shape, isSpanish = isSpanish)
-                    }
+                    val isExpanded = expandedCategory == categoryKey
+                    CategoryAccordionCard(
+                        categoryKey = categoryKey,
+                        categoryName = categoryName,
+                        shapes = shapeList,
+                        isExpanded = isExpanded,
+                        isSpanish = isSpanish,
+                        onToggle = {
+                            FeedbackManager.vibrateToggle(context, view)
+                            expandedCategory = if (isExpanded) null else categoryKey
+                        }
+                    )
                 }
             } else {
                 items(items) { item ->
@@ -378,36 +366,128 @@ fun DictionaryScreen(
 }
 
 @Composable
+private fun CategoryAccordionCard(
+    categoryKey: String,
+    categoryName: String,
+    shapes: List<Polygon2DData>,
+    isExpanded: Boolean,
+    isSpanish: Boolean,
+    onToggle: () -> Unit
+) {
+    val arrowRotation by animateFloatAsState(
+        targetValue = if (isExpanded) 180f else 0f,
+        label = "accordion_arrow_rotation"
+    )
+    val stateText = if (isSpanish) {
+        if (isExpanded) "Expandido" else "Contraído"
+    } else {
+        if (isExpanded) "Expanded" else "Collapsed"
+    }
+    val clickActionLabel = if (isSpanish) {
+        if (isExpanded) "Ocultar figuras" else "Mostrar figuras"
+    } else {
+        if (isExpanded) "Hide shapes" else "Show shapes"
+    }
+    val countLabel = if (isSpanish) {
+        "${shapes.size} figuras"
+    } else {
+        "${shapes.size} shapes"
+    }
+
+    ElevatedCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("category_accordion_${categoryKey.lowercase().replace(Regex("[^a-z0-9]+"), "_")}"),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+        ),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .semantics {
+                        stateDescription = stateText
+                    }
+                    .clickable(
+                        onClickLabel = clickActionLabel,
+                        onClick = onToggle
+                    )
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = categoryName,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = countLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Default.ArrowDropDown,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .size(30.dp)
+                        .rotate(arrowRotation)
+                )
+            }
+
+            AnimatedVisibility(
+                visible = isExpanded,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut()
+            ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    shapes.forEachIndexed { index, shape ->
+                        Polygon2DRow(shape = shape, isSpanish = isSpanish)
+                        if (index < shapes.lastIndex) {
+                            HorizontalDivider(
+                                color = MaterialTheme.colorScheme.outlineVariant,
+                                modifier = Modifier.padding(horizontal = 16.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun DictionaryCard(
     item: ProgressionData,
     isSpanish: Boolean
 ) {
-    val textColor3D = if (item.color3D == Color(0xFFEF4444)) GeoRedStrong else item.color3D
-    var isTranslated by remember(item.id, isSpanish) { mutableStateOf(false) }
-
-    LaunchedEffect(isTranslated) {
-        if (isTranslated) {
-            kotlinx.coroutines.delay(5000)
-            isTranslated = false
-        }
-    }
-
-    val showSpanish = if (isTranslated) !isSpanish else isSpanish
+    val textColor3D = if (item.color3D == Color(0xFFEF4444)) MaterialTheme.colorScheme.error else item.color3D
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .border(1.5.dp, GeoOutline, RoundedCornerShape(20.dp))
+            .clip(MaterialTheme.shapes.large)
             .clickable(
                 onClickLabel = if (isSpanish) "Escuchar nombre" else "Listen to name"
             ) {
                 com.example.ui.TtsManager.speak(item.solidEn)
             }
             .testTag("dictionary_card_${item.id}"),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline)
     ) {
         Column(
             modifier = Modifier
@@ -431,22 +511,16 @@ fun DictionaryCard(
                 ) {
                     Text(
                         text = if (isSpanish) "2D Plano" else "2D Flat",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 14.sp,
-                            lineHeight = 19.sp,
-                            color = GeoNavyMuted
-                        )
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     ShapeCanvas(shapeId = item.id, is3D = false, color = item.color2D)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = if (showSpanish) item.flatEs else item.flatEn,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            color = textColor3D
-                        ),
+                        text = if (isSpanish) item.flatEs else item.flatEn,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = textColor3D,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -465,12 +539,8 @@ fun DictionaryCard(
                     )
                     Text(
                         text = if (isSpanish) "¡Crece!" else "Grows!",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 14.sp,
-                            lineHeight = 19.sp,
-                            color = textColor3D
-                        )
+                        style = MaterialTheme.typography.labelMedium,
+                        color = textColor3D
                     )
                 }
 
@@ -481,12 +551,8 @@ fun DictionaryCard(
                 ) {
                     Text(
                         text = if (isSpanish) "3D Sólido" else "3D Solid",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 14.sp,
-                            lineHeight = 19.sp,
-                            color = GeoNavyMuted
-                        )
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     ShapeCanvas(shapeId = item.id, is3D = true, color = item.color3D)
@@ -496,18 +562,16 @@ fun DictionaryCard(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = if (showSpanish) item.solidEs else item.solidEn,
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                color = textColor3D
-                            ),
+                            text = if (isSpanish) item.solidEs else item.solidEn,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = textColor3D,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.VolumeUp,
                             contentDescription = null,
-                            tint = GeoNavyMuted,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -520,45 +584,16 @@ fun DictionaryCard(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = if (showSpanish) "¿Cómo se forma?" else "How is it made?",
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 16.sp,
-                            lineHeight = 22.sp,
-                            color = GeoNavy
-                        ),
-                        modifier = Modifier.weight(1f)
-                    )
-                    IconButton(
-                        onClick = { isTranslated = !isTranslated },
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(if (isTranslated) GeoCard else Color.Transparent)
-                            .testTag("translate_dictionary_card_${item.id}")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Translate,
-                            contentDescription = if (isSpanish) "Traducir" else "Translate",
-                            tint = GeoBlue,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
+                Text(
+                    text = if (isSpanish) "¿Cómo se forma?" else "How is it made?",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = if (showSpanish) item.explanationEs else item.explanationEn,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 16.sp,
-                        lineHeight = 22.sp
-                    ),
-                    color = GeoNavy
+                    text = if (isSpanish) item.explanationEs else item.explanationEn,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
@@ -587,18 +622,16 @@ fun ShapeCanvas(
                     val sizeSquare = w * 0.7f
                     val x = (w - sizeSquare) / 2
                     val y = (h - sizeSquare) / 2
-                    drawRoundRect(
+                    drawRect(
                         color = color,
                         topLeft = Offset(x, y),
-                        size = Size(sizeSquare, sizeSquare),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(6.dp.toPx())
+                        size = Size(sizeSquare, sizeSquare)
                     )
-                    drawRoundRect(
+                    drawRect(
                         color = color.darken(),
                         topLeft = Offset(x, y),
                         size = Size(sizeSquare, sizeSquare),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(6.dp.toPx()),
-                        style = Stroke(width = 3.dp.toPx())
+                        style = Stroke(width = 3.dp.toPx(), join = StrokeJoin.Miter)
                     )
                 }
                 "rect_to_prism" -> {
@@ -607,18 +640,16 @@ fun ShapeCanvas(
                     val rh = h * 0.5f
                     val rx = (w - rw) / 2
                     val ry = (h - rh) / 2
-                    drawRoundRect(
+                    drawRect(
                         color = color,
                         topLeft = Offset(rx, ry),
-                        size = Size(rw, rh),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(6.dp.toPx())
+                        size = Size(rw, rh)
                     )
-                    drawRoundRect(
+                    drawRect(
                         color = color.darken(),
                         topLeft = Offset(rx, ry),
                         size = Size(rw, rh),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(6.dp.toPx()),
-                        style = Stroke(width = 3.dp.toPx())
+                        style = Stroke(width = 3.dp.toPx(), join = StrokeJoin.Miter)
                     )
                 }
                 "tri_to_prism" -> {
@@ -842,92 +873,62 @@ fun ShapeCanvas(
 }
 
 @Composable
-fun Polygon2DCard(
+fun Polygon2DRow(
     shape: Polygon2DData,
     isSpanish: Boolean
 ) {
-    var showTranslation by remember(shape) { mutableStateOf(false) }
-
-    Card(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.5.dp, GeoOutline, RoundedCornerShape(20.dp))
             .clickable(
                 onClickLabel = if (isSpanish) "Escuchar nombre" else "Listen to name"
             ) {
                 com.example.ui.TtsManager.speak(shape.nameEn)
             }
+            .padding(16.dp)
             .testTag("polygon_card_${shape.id}"),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Row(
+        // Visual display (left)
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                .size(88.dp)
+                .background(shape.color.copy(alpha = 0.08f), MaterialTheme.shapes.large)
+                .padding(4.dp),
+            contentAlignment = Alignment.Center
         ) {
-            // Visual display (left)
-            Box(
-                modifier = Modifier
-                    .size(88.dp)
-                    .background(shape.color.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
-                    .padding(4.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                PolygonCanvas(id = shape.id, color = shape.color)
-            }
+            PolygonCanvas(id = shape.id, color = shape.color)
+        }
 
-            // Description and title (right)
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+        // Description and title (right)
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text(
-                        text = if (showTranslation) shape.nameEs else shape.nameEn,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            color = GeoNavy
-                        ),
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                        contentDescription = null,
-                        tint = GeoNavyMuted,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    
-                    // Translation button
-                    IconButton(
-                        onClick = { showTranslation = !showTranslation },
-                        modifier = Modifier.size(48.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Translate,
-                            contentDescription = if (isSpanish) "Traducir" else "Translate",
-                            tint = GeoBlue,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
-
                 Text(
-                    text = if (isSpanish) shape.descEs else shape.descEn,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 16.sp,
-                        lineHeight = 22.sp
-                    ),
-                    color = GeoNavyMuted
+                    text = if (isSpanish) shape.nameEs else shape.nameEn,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp)
                 )
             }
+
+            Text(
+                text = if (isSpanish) shape.descEs else shape.descEn,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -984,18 +985,16 @@ fun PolygonCanvas(
                 val sizeSquare = w * 0.7f
                 val x = (w - sizeSquare) / 2
                 val y = (h - sizeSquare) / 2
-                drawRoundRect(
+                drawRect(
                     color = color,
                     topLeft = Offset(x, y),
-                    size = Size(sizeSquare, sizeSquare),
-                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(8.dp.toPx())
+                    size = Size(sizeSquare, sizeSquare)
                 )
-                drawRoundRect(
+                drawRect(
                     color = outlineColor,
                     topLeft = Offset(x, y),
                     size = Size(sizeSquare, sizeSquare),
-                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(8.dp.toPx()),
-                    style = Stroke(width = strokeWidth)
+                    style = Stroke(width = strokeWidth, join = StrokeJoin.Miter)
                 )
             }
             "rectangle" -> {
@@ -1003,18 +1002,16 @@ fun PolygonCanvas(
                 val rh = h * 0.5f
                 val rx = (w - rw) / 2
                 val ry = (h - rh) / 2
-                drawRoundRect(
+                drawRect(
                     color = color,
                     topLeft = Offset(rx, ry),
-                    size = Size(rw, rh),
-                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(8.dp.toPx())
+                    size = Size(rw, rh)
                 )
-                drawRoundRect(
+                drawRect(
                     color = outlineColor,
                     topLeft = Offset(rx, ry),
                     size = Size(rw, rh),
-                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(8.dp.toPx()),
-                    style = Stroke(width = strokeWidth)
+                    style = Stroke(width = strokeWidth, join = StrokeJoin.Miter)
                 )
             }
             "rhombus" -> {
@@ -1026,7 +1023,7 @@ fun PolygonCanvas(
                     close()
                 }
                 drawPath(path = path, color = color)
-                drawPath(path = path, color = outlineColor, style = Stroke(width = strokeWidth))
+                drawPath(path = path, color = outlineColor, style = Stroke(width = strokeWidth, join = StrokeJoin.Miter))
             }
             "trapezoid" -> {
                 val path = Path().apply {
@@ -1037,7 +1034,7 @@ fun PolygonCanvas(
                     close()
                 }
                 drawPath(path = path, color = color)
-                drawPath(path = path, color = outlineColor, style = Stroke(width = strokeWidth))
+                drawPath(path = path, color = outlineColor, style = Stroke(width = strokeWidth, join = StrokeJoin.Miter))
             }
             "parallelogram" -> {
                 val path = Path().apply {
@@ -1048,7 +1045,7 @@ fun PolygonCanvas(
                     close()
                 }
                 drawPath(path = path, color = color)
-                drawPath(path = path, color = outlineColor, style = Stroke(width = strokeWidth))
+                drawPath(path = path, color = outlineColor, style = Stroke(width = strokeWidth, join = StrokeJoin.Miter))
             }
             "pentagon" -> {
                 val path = Path()

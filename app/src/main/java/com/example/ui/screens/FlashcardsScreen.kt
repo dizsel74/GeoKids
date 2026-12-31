@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Pentagon
 import androidx.compose.material.icons.filled.SquareFoot
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.filled.Terrain
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.ViewInAr
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -39,13 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
 import com.example.ui.components.ProgressHeader
-import com.example.ui.theme.GeoBlue
-import com.example.ui.theme.GeoCard
 import com.example.ui.theme.GeoGreenStrong
-import com.example.ui.theme.GeoNavy
-import com.example.ui.theme.GeoNavyMuted
-import com.example.ui.theme.GeoRedStrong
-import com.example.ui.theme.GeoSurface
 
 data class Flashcard(
     val id: Int,
@@ -187,7 +180,7 @@ fun FlashcardsScreen(
     var currentIndex by remember { mutableStateOf(0) }
     var isFlipped by remember { mutableStateOf(false) }
 
-    val backgroundColor = GeoSurface
+    val backgroundColor = MaterialTheme.colorScheme.background
 
     // Current flashcard
     val card = flashcards[currentIndex]
@@ -225,7 +218,7 @@ fun FlashcardsScreen(
             },
             frontContent = {
                 CardSideContent(
-                    title = if (isSpanish) "PREGUNTA / QUESTION" else "QUESTION",
+                    title = if (isSpanish) "PREGUNTA" else "QUESTION",
                     text = if (isSpanish) card.questionEs else card.questionEn,
                     icon = card.icon,
                     cardColor = card.color,
@@ -234,33 +227,14 @@ fun FlashcardsScreen(
                 )
             },
             backContent = {
-                var showTranslation by remember(card) { mutableStateOf(false) }
-                Box(modifier = Modifier.fillMaxSize()) {
-                    CardSideContent(
-                        title = "ANSWER",
-                        text = if (showTranslation) card.answerEs else card.answerEn,
-                        icon = card.icon,
-                        cardColor = card.color,
-                        isSpanish = false,
-                        isBack = true
-                    )
-                    
-                    // Translation button with Material Icon
-                    IconButton(
-                        onClick = { showTranslation = !showTranslation },
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(top = 12.dp, end = 12.dp)
-                            .size(48.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Translate,
-                            contentDescription = if (isSpanish) "Traducir" else "Translate",
-                            tint = GeoBlue,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
+                CardSideContent(
+                    title = if (isSpanish) "RESPUESTA" else "ANSWER",
+                    text = if (isSpanish) card.answerEs else card.answerEn,
+                    icon = card.icon,
+                    cardColor = card.color,
+                    isSpanish = isSpanish,
+                    isBack = true
+                )
             },
             modifier = Modifier
                 .weight(1f)
@@ -279,7 +253,7 @@ fun FlashcardsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Previous Button
-            Button(
+            FilledTonalButton(
                 onClick = {
                     if (currentIndex > 0) {
                         FeedbackManager.playClick(view)
@@ -290,32 +264,17 @@ fun FlashcardsScreen(
                 modifier = Modifier
                     .weight(1f)
                     .height(56.dp)
-                    .border(
-                        width = 1.5.dp,
-                        color = if (currentIndex > 0) GeoNavy else Color.Transparent,
-                        shape = RoundedCornerShape(16.dp)
-                    )
-                    .testTag("prev_button"),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.White,
-                    disabledContainerColor = GeoCard
-                ),
-                shape = RoundedCornerShape(16.dp),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
+                    .testTag("prev_button")
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Previous",
-                    tint = if (currentIndex > 0) GeoNavy else GeoNavyMuted.copy(alpha = 0.5f),
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = if (isSpanish) "Anterior" else "Back",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp,
-                    color = if (currentIndex > 0) GeoNavy else GeoNavyMuted.copy(alpha = 0.5f)
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
 
@@ -331,26 +290,16 @@ fun FlashcardsScreen(
                 modifier = Modifier
                     .weight(1f)
                     .height(56.dp)
-                    .testTag("next_button"),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoBlue,
-                    disabledContainerColor = GeoCard
-                ),
-                shape = RoundedCornerShape(16.dp),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
+                    .testTag("next_button")
             ) {
                 Text(
                     text = if (isSpanish) "Siguiente" else "Next",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp,
-                    color = if (currentIndex < flashcards.size - 1) Color.White else GeoNavyMuted.copy(alpha = 0.5f)
+                    style = MaterialTheme.typography.labelLarge
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = "Next",
-                    tint = if (currentIndex < flashcards.size - 1) Color.White else GeoNavyMuted.copy(alpha = 0.5f),
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -379,7 +328,7 @@ fun FlippableCard(
                 cameraDistance = 12 * density
             }
             .clickable { onFlip() },
-        shape = RoundedCornerShape(32.dp),
+        shape = MaterialTheme.shapes.extraLarge,
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Box(
@@ -417,7 +366,7 @@ fun CardSideContent(
     val smallTextColor = if (isBack) {
         GeoGreenStrong
     } else if (cardColor == Color(0xFFEF4444)) {
-        GeoRedStrong
+        MaterialTheme.colorScheme.error
     } else {
         cardColor
     }
@@ -425,11 +374,11 @@ fun CardSideContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
             .border(
                 width = 5.dp,
                 color = if (isBack) GeoGreenStrong else cardColor,
-                shape = RoundedCornerShape(32.dp)
+                shape = MaterialTheme.shapes.extraLarge
             )
             .padding(24.dp),
         contentAlignment = Alignment.Center
@@ -444,8 +393,6 @@ fun CardSideContent(
                 text = title,
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp,
-                    lineHeight = 19.sp,
                     letterSpacing = 2.sp
                 ),
                 color = smallTextColor,
@@ -460,7 +407,7 @@ fun CardSideContent(
                     .size(64.dp)
                     .background(
                         color = accentColor.copy(alpha = 0.12f),
-                        shape = RoundedCornerShape(20.dp)
+                        shape = MaterialTheme.shapes.large
                     ),
                 contentAlignment = Alignment.Center
             ) {
@@ -477,12 +424,8 @@ fun CardSideContent(
             // Text Content
             Text(
                 text = text,
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontWeight = if (isBack) FontWeight.SemiBold else FontWeight.Medium,
-                    fontSize = if (isBack) 30.sp else 22.sp,
-                    lineHeight = if (isBack) 36.sp else 30.sp
-                ),
-                color = GeoNavy,
+                style = if (isBack) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
 
@@ -495,23 +438,19 @@ fun CardSideContent(
                 modifier = Modifier
                     .background(
                         color = if (isBack) Color(0xFFE6F4EA) else cardColor.copy(alpha = 0.08f),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = MaterialTheme.shapes.medium
                     )
                     .padding(horizontal = 14.dp, vertical = 8.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.Loop,
-                    contentDescription = "Girar",
+                    contentDescription = if (isSpanish) "Girar" else "Flip",
                     tint = smallTextColor,
                     modifier = Modifier.size(20.dp)
                 )
                 Text(
                     text = if (isSpanish) "¡Voltear!" else "Flip over!",
-                    style = MaterialTheme.typography.labelLarge.copy(
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 16.sp,
-                        lineHeight = 22.sp
-                    ),
+                    style = MaterialTheme.typography.titleSmall,
                     color = smallTextColor
                 )
             }

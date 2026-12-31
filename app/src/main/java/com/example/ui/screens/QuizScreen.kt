@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.*
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,7 +21,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Style
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -29,25 +29,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.FeedbackManager
 import com.example.ui.components.ProgressHeader
-import com.example.ui.theme.GeoBlue
-import com.example.ui.theme.GeoBorder
-import com.example.ui.theme.GeoCard
 import com.example.ui.theme.GeoGreenStrong
-import com.example.ui.theme.GeoNavy
-import com.example.ui.theme.GeoNavyMuted
-import com.example.ui.theme.GeoOutline
-import com.example.ui.theme.GeoRedStrong
-import com.example.ui.theme.GeoSurface
-import com.example.ui.theme.GeoYellow
 
 data class QuizQuestion(
     val id: Int,
@@ -186,7 +180,7 @@ fun QuizScreen(
 
     val scrollState = rememberScrollState()
 
-    val backgroundColor = GeoSurface
+    val backgroundColor = MaterialTheme.colorScheme.background
 
     Column(
         modifier = modifier
@@ -207,11 +201,11 @@ fun QuizScreen(
             )
 
             // Question Card
-            Card(
+            ElevatedCard(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),
@@ -222,22 +216,15 @@ fun QuizScreen(
                     Text(
                         text = if (isSpanish) "Pregunta $questionNumber" else "Question $questionNumber",
                         style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 14.sp,
-                            lineHeight = 19.sp,
                             letterSpacing = 1.5.sp
                         ),
-                        color = GeoBlue
+                        color = MaterialTheme.colorScheme.primary
                     )
 
                     Text(
                         text = if (isSpanish) question.textEs else question.textEn,
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 22.sp,
-                            lineHeight = 30.sp
-                        ),
-                        color = GeoNavy,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -255,23 +242,23 @@ fun QuizScreen(
 
                     val cardContainerColor = when {
                         isAnswerSubmitted && isCorrect -> Color(0xFFECFDF5) // Correct highlight (green)
-                        isAnswerSubmitted && isSelected && !isCorrect -> Color(0xFFFEF2F2) // Wrong highlight (red)
-                        isSelected -> GeoCard // Selected highlight (soft cream/yellow)
-                        else -> Color.White
+                        isAnswerSubmitted && isSelected && !isCorrect -> MaterialTheme.colorScheme.errorContainer // Wrong highlight (red)
+                        isSelected -> MaterialTheme.colorScheme.surfaceContainerHigh // Selected highlight (soft cream/yellow)
+                        else -> MaterialTheme.colorScheme.surfaceContainerLowest
                     }
 
                     val cardBorderColor = when {
                         isAnswerSubmitted && isCorrect -> GeoGreenStrong // Green border
-                        isAnswerSubmitted && isSelected && !isCorrect -> GeoRedStrong // Red border
-                        isSelected -> GeoNavy // Navy border
-                        else -> GeoOutline // Accessible outline for touchable option
+                        isAnswerSubmitted && isSelected && !isCorrect -> MaterialTheme.colorScheme.error // Red border
+                        isSelected -> MaterialTheme.colorScheme.onSurface // Navy border
+                        else -> MaterialTheme.colorScheme.outline // Accessible outline for touchable option
                     }
 
                     val textColor = when {
                         isAnswerSubmitted && isCorrect -> GeoGreenStrong
-                        isAnswerSubmitted && isSelected && !isCorrect -> GeoRedStrong
-                        isSelected -> GeoNavy
-                        else -> GeoNavy
+                        isAnswerSubmitted && isSelected && !isCorrect -> MaterialTheme.colorScheme.error
+                        isSelected -> MaterialTheme.colorScheme.onSurface
+                        else -> MaterialTheme.colorScheme.onSurface
                     }
 
                     Card(
@@ -280,14 +267,13 @@ fun QuizScreen(
                             .clickable(enabled = !isAnswerSubmitted) {
                                 selectedAnswerIndex = index
                             }
-                            .border(
-                                width = if (isSelected || (isAnswerSubmitted && isCorrect)) 2.dp else 1.5.dp,
-                                color = cardBorderColor,
-                                shape = RoundedCornerShape(16.dp)
-                            )
                             .testTag("quiz_option_$index"),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = cardContainerColor)
+                        shape = MaterialTheme.shapes.large,
+                        colors = CardDefaults.cardColors(containerColor = cardContainerColor),
+                        border = BorderStroke(
+                            width = if (isSelected || (isAnswerSubmitted && isCorrect)) 2.dp else 1.5.dp,
+                            color = cardBorderColor
+                        )
                     ) {
                         Row(
                             modifier = Modifier
@@ -298,11 +284,7 @@ fun QuizScreen(
                         ) {
                             Text(
                                 text = optionText,
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    fontWeight = FontWeight.Medium,
-                                    fontSize = 18.sp,
-                                    lineHeight = 24.sp
-                                ),
+                                style = MaterialTheme.typography.labelLarge,
                                 color = textColor,
                                 modifier = Modifier.weight(1f)
                             )
@@ -319,7 +301,7 @@ fun QuizScreen(
                                     Icon(
                                         imageVector = Icons.Default.Warning,
                                         contentDescription = "Incorrect",
-                                        tint = Color(0xFFEF4444)
+                                        tint = MaterialTheme.colorScheme.error
                                     )
                                 }
                             }
@@ -334,11 +316,11 @@ fun QuizScreen(
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically()
             ) {
-                Card(
+                ElevatedCard(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
@@ -352,7 +334,7 @@ fun QuizScreen(
                             Icon(
                                 imageVector = if (isUserCorrect) Icons.Default.CheckCircle else Icons.Default.Lightbulb,
                                 contentDescription = null,
-                                tint = if (isUserCorrect) GeoGreenStrong else GeoBlue,
+                                tint = if (isUserCorrect) GeoGreenStrong else MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
@@ -361,20 +343,14 @@ fun QuizScreen(
                                 } else {
                                     if (isSpanish) "Recuerda:" else "Tip:"
                                 },
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 16.sp,
-                                lineHeight = 22.sp,
-                                color = if (isUserCorrect) GeoGreenStrong else GeoBlue
+                                style = MaterialTheme.typography.titleSmall,
+                                color = if (isUserCorrect) GeoGreenStrong else MaterialTheme.colorScheme.primary
                             )
                         }
                         Text(
                             text = if (isSpanish) question.explanationEs else question.explanationEn,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontWeight = FontWeight.Normal,
-                                fontSize = 16.sp,
-                                lineHeight = 22.sp
-                            ),
-                            color = GeoNavy
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -411,13 +387,7 @@ fun QuizScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp)
-                    .testTag("quiz_action_button"),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoBlue,
-                    disabledContainerColor = GeoCard
-                ),
-                shape = RoundedCornerShape(16.dp),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
+                    .testTag("quiz_action_button")
             ) {
                 val actionText = if (!isAnswerSubmitted) {
                     if (isSpanish) "Comprobar Respuesta" else "Check Answer"
@@ -426,13 +396,9 @@ fun QuizScreen(
                 } else {
                     if (isSpanish) "Ver Resultados" else "View Results"
                 }
-                val actionTint = if (selectedAnswerIndex != null) Color.White else GeoNavyMuted
                 Text(
                     text = actionText,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp,
-                    color = actionTint
+                    style = MaterialTheme.typography.labelLarge
                 )
                 if (isAnswerSubmitted) {
                     Spacer(modifier = Modifier.width(8.dp))
@@ -443,7 +409,6 @@ fun QuizScreen(
                             Icons.Outlined.EmojiEvents
                         },
                         contentDescription = null,
-                        tint = actionTint,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -451,14 +416,14 @@ fun QuizScreen(
 
         } else {
             // RESULTS SCREEN
-            Card(
+            ElevatedCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 24.dp)
                     .testTag("results_card"),
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),
@@ -466,6 +431,7 @@ fun QuizScreen(
                     verticalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
                     // Star decoration drawing
+                    val starBgColor = MaterialTheme.colorScheme.secondaryContainer
                     Box(
                         modifier = Modifier.size(100.dp),
                         contentAlignment = Alignment.Center
@@ -473,14 +439,14 @@ fun QuizScreen(
                         Canvas(modifier = Modifier.fillMaxSize()) {
                             // Celebrate drawing background circles
                             drawCircle(
-                                color = GeoYellow,
+                                color = starBgColor,
                                 radius = size.minDimension / 2
                             )
                         }
                         Icon(
                             imageVector = Icons.Default.Star,
                             contentDescription = "Star",
-                            tint = GeoNavy,
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.size(64.dp)
                         )
                     }
@@ -488,22 +454,16 @@ fun QuizScreen(
                     // Score Title
                     Text(
                         text = if (isSpanish) "¡Gran trabajo!" else "Great job!",
-                        style = MaterialTheme.typography.headlineLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 30.sp
-                        ),
-                        color = GeoNavy,
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
                     )
 
                     // Numerical fraction
                     Text(
                         text = "%02d / %02d".format(score, questions.size),
-                        style = MaterialTheme.typography.displayMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 54.sp
-                        ),
-                        color = GeoBlue,
+                        style = MaterialTheme.typography.displayMedium,
+                        color = MaterialTheme.colorScheme.primary,
                         textAlign = TextAlign.Center
                     )
 
@@ -515,12 +475,8 @@ fun QuizScreen(
                             score >= 6 -> if (isSpanish) "¡Súper bien hecho! ¡Aprendiste un montón hoy!" else "Well done! You've learned a lot today!"
                             else -> if (isSpanish) "¡Sigue practicando! ¡A la próxima te sale de diez!" else "Keep practicing! With practice you will be the best!"
                         },
-                        style = MaterialTheme.typography.bodyLarge.copy(
-                            fontWeight = FontWeight.Normal,
-                            fontSize = 16.sp,
-                            lineHeight = 22.sp
-                        ),
-                        color = GeoNavy,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(horizontal = 8.dp)
                     )
@@ -535,13 +491,13 @@ fun QuizScreen(
                         Icon(
                             imageVector = Icons.Outlined.EmojiEvents,
                             contentDescription = null,
-                            tint = GeoBlue,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(22.dp)
                         )
                         Text(
                             text = if (isSpanish) "Tus Insignias de la Sesión" else "Your Session Badges",
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = GeoNavy
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
@@ -555,7 +511,7 @@ fun QuizScreen(
                         // Badge 1: 3D Explorer
                         val isExp = com.example.ui.AchievementManager.hasExploredAll()
                         ResultsBadgeItem(
-                            icon = Icons.Default.Explore,
+                            iconPainter = rememberVectorPainter(Icons.Default.Explore),
                             title = if (isSpanish) "Explorador" else "Explorer",
                             isUnlocked = isExp,
                             color = Color(0xFFCD7F32) // Bronze
@@ -564,7 +520,7 @@ fun QuizScreen(
                         // Badge 2: Card Wise
                         val isFlip = com.example.ui.AchievementManager.hasFlippedAll()
                         ResultsBadgeItem(
-                            icon = Icons.Default.Style,
+                            iconPainter = rememberVectorPainter(Icons.Default.Style),
                             title = if (isSpanish) "Sabio" else "Card Wise",
                             isUnlocked = isFlip,
                             color = Color(0xFF64748B) // Silver
@@ -573,7 +529,7 @@ fun QuizScreen(
                         // Badge 3: Super Star (on this quiz attempt)
                         val isStar = score >= 8
                         ResultsBadgeItem(
-                            icon = Icons.Default.Star,
+                            iconPainter = rememberVectorPainter(Icons.Default.Star),
                             title = if (isSpanish) "Estrella" else "Super Star",
                             isUnlocked = isStar,
                             color = Color(0xFFF59E0B) // Gold
@@ -582,7 +538,7 @@ fun QuizScreen(
                         // Badge 4: Perfect score
                         val isPerfect = score == 10
                         ResultsBadgeItem(
-                            icon = Icons.Default.WorkspacePremium,
+                            iconPainter = painterResource(R.drawable.ic_social_leaderboard),
                             title = if (isSpanish) "Mago" else "Wizard",
                             isUnlocked = isPerfect,
                             color = Color(0xFF0EA5E9) // Diamond Blue
@@ -603,27 +559,17 @@ fun QuizScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp)
-                            .testTag("restart_button"),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = GeoBlue,
-                            contentColor = Color.White
-                        ),
-                        shape = RoundedCornerShape(16.dp),
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
+                            .testTag("restart_button")
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = "Reiniciar",
-                            tint = Color.White,
                             modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = if (isSpanish) "Volver a Intentar" else "Try Again",
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 18.sp,
-                            lineHeight = 24.sp,
-                            color = Color.White
+                            style = MaterialTheme.typography.labelLarge
                         )
                     }
                 }
@@ -634,7 +580,7 @@ fun QuizScreen(
 
 @Composable
 fun ResultsBadgeItem(
-    icon: ImageVector,
+    iconPainter: Painter,
     title: String,
     isUnlocked: Boolean,
     color: Color
@@ -648,35 +594,35 @@ fun ResultsBadgeItem(
             modifier = Modifier
                 .size(60.dp)
                 .background(
-                    if (isUnlocked) color.copy(alpha = 0.18f) else GeoSurface,
+                    if (isUnlocked) color.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surface,
                     RoundedCornerShape(30.dp)
                 )
                 .border(
                     width = if (isUnlocked) 2.dp else 1.dp,
-                    color = if (isUnlocked) color else GeoBorder,
+                    color = if (isUnlocked) color else MaterialTheme.colorScheme.outlineVariant,
                     shape = RoundedCornerShape(30.dp)
                 ),
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = icon,
+                painter = iconPainter,
                 contentDescription = title,
-                tint = if (isUnlocked) color else GeoNavyMuted.copy(alpha = 0.6f),
+                tint = if (isUnlocked) color else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 modifier = Modifier.size(28.dp)
             )
             if (!isUnlocked) {
                 Box(
                     modifier = Modifier
                         .size(18.dp)
-                        .background(Color.White, RoundedCornerShape(9.dp))
-                        .border(1.dp, GeoNavyMuted, RoundedCornerShape(9.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(9.dp))
+                        .border(1.dp, MaterialTheme.colorScheme.onSurfaceVariant, RoundedCornerShape(9.dp))
                         .align(Alignment.BottomEnd),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Lock,
                         contentDescription = "Locked",
-                        tint = GeoNavyMuted,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(11.dp)
                     )
                 }
@@ -685,10 +631,8 @@ fun ResultsBadgeItem(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = title,
-            fontWeight = FontWeight.Medium,
-            fontSize = 14.sp,
-            lineHeight = 19.sp,
-            color = if (isUnlocked) GeoNavy else GeoNavyMuted
+            style = MaterialTheme.typography.labelMedium,
+            color = if (isUnlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

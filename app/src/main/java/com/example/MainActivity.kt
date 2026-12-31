@@ -8,17 +8,15 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Hexagon
 import androidx.compose.material.icons.filled.LocalActivity
@@ -27,13 +25,13 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Style
-import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material.icons.filled._3dRotation
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Hexagon
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LocalActivity
+import androidx.compose.material.icons.outlined.SupervisorAccount
 import androidx.compose.material.icons.outlined._3dRotation
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -42,20 +40,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import java.util.Locale
 import com.example.ui.FeedbackManager
@@ -64,15 +58,6 @@ import com.example.ui.screens.Explorer3DScreen
 import com.example.ui.screens.ExplorerHelpDialog
 import com.example.ui.screens.FlashcardsScreen
 import com.example.ui.screens.QuizScreen
-import com.example.ui.theme.GeoBlue
-import com.example.ui.theme.GeoBorder
-import com.example.ui.theme.GeoCard
-import com.example.ui.theme.GeoNavy
-import com.example.ui.theme.GeoNavyMuted
-import com.example.ui.theme.GeoOutline
-import com.example.ui.theme.GeoRedStrong
-import com.example.ui.theme.GeoSurface
-import com.example.ui.theme.GeoYellow
 import com.example.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -160,124 +145,108 @@ fun MainAppLayout() {
         )
     }
 
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        ModalNavigationDrawer(
-            drawerState = drawerState,
-            drawerContent = {
-                // In RTL, topEnd/bottomEnd correspond to the left corners of the right-side sheet
-                ModalDrawerSheet(
-                    modifier = Modifier.width(320.dp),
-                    drawerContainerColor = Color.White,
-                    drawerShape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)
-                ) {
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                        SettingsDrawerContent(
-                            isSpanish = isSpanish,
-                            onLanguageChange = { spanish ->
-                                if (isSpanish != spanish) {
-                                    FeedbackManager.vibrateToggle(context, view)
-                                    isSpanish = spanish
-                                }
-                            },
-                            soundVibrationEnabled = FeedbackManager.isEnabled,
-                            onSoundVibrationChange = { enabled ->
-                                FeedbackManager.updateEnabled(enabled)
-                                if (enabled) {
-                                    FeedbackManager.vibrateToggle(context, view)
-                                }
-                            },
-                            onClose = { scope.launch { drawerState.close() } },
-                            onOpenHelp = {
-                                scope.launch {
-                                    drawerState.close()
-                                    showHelpDialog = true
-                                }
-                            },
-                            onOpenParentsInfo = {
-                                scope.launch {
-                                    drawerState.close()
-                                    showParentsDialog = true
-                                }
-                            },
-                            onRequestResetAchievements = {
-                                showResetConfirmDialog = true
-                            }
-                        )
-                    }
-                }
-            }
-        ) {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                Scaffold(
-                    topBar = {
-                        val topBarTitle = when (selectedTab) {
-                            "explorer" -> if (isSpanish) "Figuras 3D" else "3D Shapes"
-                            "dictionary" -> if (isSpanish) "De 2D a 3D" else "Flat to Solid"
-                            "flashcards" -> if (isSpanish) "Tarjetas" else "Flashcards"
-                            "quiz" -> if (isSpanish) "Prueba Rápida" else "Exit Ticket"
-                            else -> "GeoKids"
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            ModalDrawerSheet(
+                modifier = Modifier.width(320.dp),
+                drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                drawerShape = RoundedCornerShape(topEnd = 16.dp, bottomEnd = 16.dp)
+            ) {
+                SettingsDrawerContent(
+                    isSpanish = isSpanish,
+                    onLanguageChange = { spanish ->
+                        if (isSpanish != spanish) {
+                            FeedbackManager.vibrateToggle(context, view)
+                            isSpanish = spanish
                         }
-                        TopAppBar(
-                            title = {
-                                Text(
-                                    text = topBarTitle,
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 22.sp,
-                                    lineHeight = 30.sp,
-                                    color = GeoNavy
-                                )
-                            },
-                            actions = {
-                                // Achievements Trophy Button
-                                IconButton(
-                                    onClick = { showAchievementsDialog = true },
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .testTag("achievements_button")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.EmojiEvents,
-                                        contentDescription = if (isSpanish) "Mis Logros" else "Achievements",
-                                        tint = GeoNavy,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-
-                                // Drawer Menu Button
-                                IconButton(
-                                    onClick = { scope.launch { drawerState.open() } },
-                                    modifier = Modifier
-                                        .padding(end = 4.dp)
-                                        .size(48.dp)
-                                        .testTag("menu_button")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Menu,
-                                        contentDescription = if (isSpanish) "Menú" else "Menu",
-                                        tint = GeoNavy,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-                            },
-                            colors = TopAppBarDefaults.topAppBarColors(
-                                containerColor = Color.White
+                    },
+                    soundVibrationEnabled = FeedbackManager.isEnabled,
+                    onSoundVibrationChange = { enabled ->
+                        FeedbackManager.updateEnabled(enabled)
+                        if (enabled) {
+                            FeedbackManager.vibrateToggle(context, view)
+                        }
+                    },
+                    onClose = { scope.launch { drawerState.close() } },
+                    onOpenHelp = {
+                        scope.launch {
+                            drawerState.close()
+                            showHelpDialog = true
+                        }
+                    },
+                    onOpenParentsInfo = {
+                        scope.launch {
+                            drawerState.close()
+                            showParentsDialog = true
+                        }
+                    },
+                    onRequestResetAchievements = {
+                        showResetConfirmDialog = true
+                    }
+                )
+            }
+        }
+    ) {
+        Scaffold(
+            topBar = {
+                val topBarTitle = when (selectedTab) {
+                    "explorer" -> if (isSpanish) "Figuras 3D" else "3D Shapes"
+                    "dictionary" -> if (isSpanish) "De 2D a 3D" else "Flat to Solid"
+                    "flashcards" -> if (isSpanish) "Tarjetas" else "Flashcards"
+                    "quiz" -> if (isSpanish) "Prueba Rápida" else "Exit Ticket"
+                    else -> "GeoKids"
+                }
+                TopAppBar(
+                    navigationIcon = {
+                        IconButton(
+                            onClick = { scope.launch { drawerState.open() } },
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("menu_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Menu,
+                                contentDescription = if (isSpanish) "Menú" else "Menu",
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(24.dp)
                             )
+                        }
+                    },
+                    title = {
+                        Text(
+                            text = topBarTitle,
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     },
+                    actions = {
+                        // Achievements Trophy Button
+                        IconButton(
+                            onClick = { showAchievementsDialog = true },
+                            modifier = Modifier
+                                .padding(end = 4.dp)
+                                .size(48.dp)
+                                .testTag("achievements_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.EmojiEvents,
+                                contentDescription = if (isSpanish) "Mis Logros" else "Achievements",
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface
+                    )
+                )
+            },
                     bottomBar = {
                         NavigationBar(
-                            containerColor = Color.White,
-                            tonalElevation = 4.dp,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
                             modifier = Modifier.testTag("bottom_nav_bar")
                         ) {
-                            val navItemColors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = GeoNavy,
-                                selectedTextColor = GeoNavy,
-                                indicatorColor = GeoYellow,
-                                unselectedIconColor = GeoNavyMuted,
-                                unselectedTextColor = GeoNavyMuted
-                            )
-
                             // Tab 1: 3D Shapes
                             NavigationBarItem(
                                 selected = selectedTab == "explorer",
@@ -291,14 +260,12 @@ fun MainAppLayout() {
                                 label = {
                                     Text(
                                         text = if (isSpanish) "Figuras 3D" else "3D Shapes",
-                                        fontWeight = FontWeight.Medium,
-                                        fontSize = 14.sp,
-                                        lineHeight = 19.sp,
+                                        style = MaterialTheme.typography.labelMedium,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 },
-                                colors = navItemColors,
+                                alwaysShowLabel = true,
                                 modifier = Modifier.testTag("tab_explorer")
                             )
 
@@ -315,14 +282,12 @@ fun MainAppLayout() {
                                 label = {
                                     Text(
                                         text = if (isSpanish) "De 2D a 3D" else "Flat to Solid",
-                                        fontWeight = FontWeight.Medium,
-                                        fontSize = 14.sp,
-                                        lineHeight = 19.sp,
+                                        style = MaterialTheme.typography.labelMedium,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 },
-                                colors = navItemColors,
+                                alwaysShowLabel = true,
                                 modifier = Modifier.testTag("tab_dictionary")
                             )
 
@@ -345,14 +310,12 @@ fun MainAppLayout() {
                                 label = {
                                     Text(
                                         text = if (isSpanish) "Tarjetas" else "Flashcards",
-                                        fontWeight = FontWeight.Medium,
-                                        fontSize = 14.sp,
-                                        lineHeight = 19.sp,
+                                        style = MaterialTheme.typography.labelMedium,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 },
-                                colors = navItemColors,
+                                alwaysShowLabel = true,
                                 modifier = Modifier.testTag("tab_flashcards")
                             )
 
@@ -369,14 +332,12 @@ fun MainAppLayout() {
                                 label = {
                                     Text(
                                         text = if (isSpanish) "Prueba" else "Exit Ticket",
-                                        fontWeight = FontWeight.Medium,
-                                        fontSize = 14.sp,
-                                        lineHeight = 19.sp,
+                                        style = MaterialTheme.typography.labelMedium,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 },
-                                colors = navItemColors,
+                                alwaysShowLabel = true,
                                 modifier = Modifier.testTag("tab_quiz")
                             )
                         }
@@ -386,23 +347,22 @@ fun MainAppLayout() {
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding),
-                        color = GeoSurface
+                        color = MaterialTheme.colorScheme.surface
                     ) {
-                        when (selectedTab) {
-                            "explorer" -> Explorer3DScreen(
-                                isSpanish = isSpanish
-                            )
-                            "dictionary" -> DictionaryScreen(isSpanish = isSpanish)
-                            "flashcards" -> FlashcardsScreen(isSpanish = isSpanish)
-                            "quiz" -> QuizScreen(isSpanish = isSpanish)
-                        }
+                    when (selectedTab) {
+                        "explorer" -> Explorer3DScreen(
+                            isSpanish = isSpanish
+                        )
+                        "dictionary" -> DictionaryScreen(isSpanish = isSpanish)
+                        "flashcards" -> FlashcardsScreen(isSpanish = isSpanish)
+                        "quiz" -> QuizScreen(isSpanish = isSpanish)
                     }
                 }
             }
         }
     }
-}
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SettingsDrawerContent(
     isSpanish: Boolean,
@@ -417,20 +377,20 @@ private fun SettingsDrawerContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(20.dp)
+            .padding(vertical = 16.dp)
     ) {
         // Header: Settings / Ajustes + Close button
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
                 text = if (isSpanish) "Ajustes" else "Settings",
-                fontSize = 22.sp,
-                lineHeight = 30.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = GeoNavy
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
             IconButton(
                 onClick = onClose,
@@ -441,7 +401,7 @@ private fun SettingsDrawerContent(
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = if (isSpanish) "Cerrar" else "Close",
-                    tint = GeoNavy,
+                    tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -457,133 +417,192 @@ private fun SettingsDrawerContent(
                 .verticalScroll(rememberScrollState())
         ) {
             // Language label + segmented control
-            Text(
-                text = if (isSpanish) "Idioma" else "Language",
-                fontSize = 14.sp,
-                lineHeight = 19.sp,
-                fontWeight = FontWeight.Medium,
-                color = GeoNavyMuted
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(GeoCard)
-                    .border(1.5.dp, GeoOutline, RoundedCornerShape(16.dp)),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(horizontal = 16.dp)
             ) {
-                LanguageSegmentOption(
-                    label = "English",
-                    selected = !isSpanish,
-                    onClick = { onLanguageChange(false) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .testTag("language_option_en")
+                Text(
+                    text = if (isSpanish) "Idioma" else "Language",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                LanguageSegmentOption(
-                    label = "Español",
-                    selected = isSpanish,
-                    onClick = { onLanguageChange(true) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .testTag("language_option_es")
-                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                SingleChoiceSegmentedButtonRow(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    SegmentedButton(
+                        selected = !isSpanish,
+                        onClick = { onLanguageChange(false) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                        modifier = Modifier.testTag("language_option_en")
+                    ) {
+                        Text(
+                            text = "English",
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                    SegmentedButton(
+                        selected = isSpanish,
+                        onClick = { onLanguageChange(true) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                        modifier = Modifier.testTag("language_option_es")
+                    ) {
+                        Text(
+                            text = "Español",
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
-            HorizontalDivider(color = GeoBorder, thickness = 1.dp)
-            Spacer(modifier = Modifier.height(4.dp))
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                color = MaterialTheme.colorScheme.outlineVariant,
+                thickness = 1.dp
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+
+            val defaultDrawerColors = NavigationDrawerItemDefaults.colors(
+                unselectedContainerColor = Color.Transparent,
+                unselectedTextColor = MaterialTheme.colorScheme.onSurface,
+                unselectedIconColor = MaterialTheme.colorScheme.onSurface,
+                unselectedBadgeColor = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
             // How does it work?
-            DrawerMenuRow(
-                icon = Icons.Outlined.HelpOutline,
-                label = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
+            NavigationDrawerItem(
+                label = {
+                    Text(
+                        text = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
+                        style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
+                    )
+                },
+                selected = false,
                 onClick = onOpenHelp,
-                modifier = Modifier.testTag("drawer_help_row")
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = GeoNavyMuted,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+                icon = {
+                    Icon(
+                        imageVector = Icons.Outlined.HelpOutline,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp)
+                    )
+                },
+                badge = {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp)
+                    )
+                },
+                shape = CircleShape,
+                colors = defaultDrawerColors,
+                modifier = Modifier
+                    .padding(NavigationDrawerItemDefaults.ItemPadding)
+                    .height(56.dp)
+                    .testTag("drawer_help_row")
+            )
 
             // Sound and vibration
-            Row(
+            NavigationDrawerItem(
+                label = {
+                    Text(
+                        text = if (isSpanish) "Sonido y vibración" else "Sound and vibration",
+                        style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
+                    )
+                },
+                selected = false,
+                onClick = { onSoundVibrationChange(!soundVibrationEnabled) },
+                icon = {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp)
+                    )
+                },
+                badge = {
+                    Switch(
+                        checked = soundVibrationEnabled,
+                        onCheckedChange = onSoundVibrationChange
+                    )
+                },
+                shape = CircleShape,
+                colors = defaultDrawerColors,
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .padding(NavigationDrawerItemDefaults.ItemPadding)
                     .height(56.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .toggleable(
-                        value = soundVibrationEnabled,
-                        role = Role.Switch,
-                        onValueChange = onSoundVibrationChange
-                    )
-                    .testTag("drawer_sound_row"),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                    contentDescription = null,
-                    tint = GeoNavy,
-                    modifier = Modifier.size(24.dp)
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                Text(
-                    text = if (isSpanish) "Sonido y vibración" else "Sound and vibration",
-                    fontSize = 16.sp,
-                    lineHeight = 22.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = GeoNavy,
-                    modifier = Modifier.weight(1f)
-                )
-                Switch(
-                    checked = soundVibrationEnabled,
-                    onCheckedChange = null,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = GeoBlue,
-                        uncheckedThumbColor = Color.White,
-                        uncheckedTrackColor = GeoOutline.copy(alpha = 0.45f),
-                        uncheckedBorderColor = GeoOutline
-                    )
-                )
-            }
+                    .testTag("drawer_sound_row")
+            )
 
             // For parents and teachers
-            DrawerMenuRow(
-                icon = Icons.Outlined.Info,
-                label = if (isSpanish) "Para papás y maestros" else "For parents and teachers",
+            NavigationDrawerItem(
+                label = {
+                    Text(
+                        text = if (isSpanish) "Para papás y maestros" else "For parents and teachers",
+                        style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
+                    )
+                },
+                selected = false,
                 onClick = onOpenParentsInfo,
-                modifier = Modifier.testTag("drawer_parents_row")
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = GeoNavyMuted,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+                icon = {
+                    Icon(
+                        imageVector = Icons.Outlined.SupervisorAccount,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp)
+                    )
+                },
+                badge = {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp)
+                    )
+                },
+                shape = CircleShape,
+                colors = defaultDrawerColors,
+                modifier = Modifier
+                    .padding(NavigationDrawerItemDefaults.ItemPadding)
+                    .height(56.dp)
+                    .testTag("drawer_parents_row")
+            )
 
-            Spacer(modifier = Modifier.height(4.dp))
-            HorizontalDivider(color = GeoBorder, thickness = 1.dp)
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                color = MaterialTheme.colorScheme.outlineVariant,
+                thickness = 1.dp
+            )
+            Spacer(modifier = Modifier.height(8.dp))
 
             // Reset achievements
-            DrawerMenuRow(
-                icon = Icons.Default.Refresh,
-                label = if (isSpanish) "Reiniciar logros" else "Reset achievements",
-                tint = GeoRedStrong,
-                textColor = GeoRedStrong,
+            NavigationDrawerItem(
+                label = {
+                    Text(
+                        text = if (isSpanish) "Reiniciar logros" else "Reset achievements",
+                        style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
+                    )
+                },
+                selected = false,
                 onClick = onRequestResetAchievements,
-                modifier = Modifier.testTag("drawer_reset_achievements_row")
+                icon = {
+                    Icon(
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp)
+                    )
+                },
+                shape = CircleShape,
+                colors = NavigationDrawerItemDefaults.colors(
+                    unselectedContainerColor = Color.Transparent,
+                    unselectedTextColor = MaterialTheme.colorScheme.error,
+                    unselectedIconColor = MaterialTheme.colorScheme.error
+                ),
+                modifier = Modifier
+                    .padding(NavigationDrawerItemDefaults.ItemPadding)
+                    .height(56.dp)
+                    .testTag("drawer_reset_achievements_row")
             )
         }
 
@@ -592,82 +611,10 @@ private fun SettingsDrawerContent(
         // App version footer
         Text(
             text = "GeoKids v${BuildConfig.VERSION_NAME}",
-            fontSize = 14.sp,
-            lineHeight = 19.sp,
-            fontWeight = FontWeight.Normal,
-            color = GeoNavyMuted
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
-    }
-}
-
-@Composable
-private fun LanguageSegmentOption(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Box(
-        modifier = modifier
-            .clickable(role = Role.Tab, onClick = onClick)
-            .semantics { this.selected = selected }
-            .padding(3.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(RoundedCornerShape(12.dp))
-                .background(if (selected) GeoBlue else Color.Transparent),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = label,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                color = if (selected) Color.White else GeoNavy
-            )
-        }
-    }
-}
-
-@Composable
-private fun DrawerMenuRow(
-    icon: ImageVector,
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    tint: Color = GeoNavy,
-    textColor: Color = GeoNavy,
-    trailing: (@Composable () -> Unit)? = null
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = tint,
-            modifier = Modifier.size(24.dp)
-        )
-        Spacer(modifier = Modifier.width(16.dp))
-        Text(
-            text = label,
-            fontSize = 16.sp,
-            lineHeight = 22.sp,
-            fontWeight = FontWeight.Medium,
-            color = textColor,
-            modifier = Modifier.weight(1f)
-        )
-        if (trailing != null) {
-            trailing()
-        }
     }
 }
 
@@ -678,8 +625,8 @@ private fun ParentsTeachersDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
-        shape = RoundedCornerShape(24.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = MaterialTheme.shapes.extraLarge,
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -689,17 +636,13 @@ private fun ParentsTeachersDialog(
                 Icon(
                     imageVector = Icons.Outlined.Info,
                     contentDescription = null,
-                    tint = GeoBlue,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(26.dp)
                 )
                 Text(
                     text = if (isSpanish) "Para papás y maestros" else "For parents and teachers",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 22.sp,
-                        lineHeight = 30.sp
-                    ),
-                    color = GeoNavy
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         },
@@ -710,29 +653,20 @@ private fun ParentsTeachersDialog(
                 } else {
                     "GeoKids is a bilingual app designed to help elementary students explore 2D and 3D geometric shapes, understand vertices, edges, and faces, practice vocabulary with interactive flashcards, and check their progress with a quick exit ticket."
                 },
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 16.sp,
-                    lineHeight = 22.sp
-                ),
-                color = GeoNavy
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         confirmButton = {
             Button(
                 onClick = onDismiss,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoBlue,
-                    contentColor = Color.White
-                ),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.testTag("dismiss_parents_dialog_button")
+                modifier = Modifier
+                    .height(48.dp)
+                    .testTag("dismiss_parents_dialog_button")
             ) {
                 Text(
                     text = if (isSpanish) "¡Entendido!" else "Got it!",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         }
@@ -747,17 +681,13 @@ private fun ResetAchievementsConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
-        shape = RoundedCornerShape(24.dp),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = MaterialTheme.shapes.extraLarge,
         title = {
             Text(
                 text = if (isSpanish) "¿Reiniciar logros?" else "Reset achievements?",
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 22.sp,
-                    lineHeight = 30.sp
-                ),
-                color = GeoNavy
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         text = {
@@ -767,43 +697,38 @@ private fun ResetAchievementsConfirmDialog(
                 } else {
                     "All unlocked badges and saved progress will be erased. This action cannot be undone."
                 },
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 16.sp,
-                    lineHeight = 22.sp
-                ),
-                color = GeoNavy
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         confirmButton = {
             Button(
                 onClick = onConfirm,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoRedStrong,
-                    contentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
                 ),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.testTag("confirm_reset_achievements_button")
+                modifier = Modifier
+                    .height(48.dp)
+                    .testTag("confirm_reset_achievements_button")
             ) {
                 Text(
                     text = if (isSpanish) "Reiniciar" else "Reset",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         },
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier.testTag("cancel_reset_achievements_button")
+                modifier = Modifier
+                    .height(48.dp)
+                    .testTag("cancel_reset_achievements_button")
             ) {
                 Text(
                     text = if (isSpanish) "Cancelar" else "Cancel",
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp,
-                    color = GeoNavyMuted
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -820,18 +745,13 @@ fun AchievementsDialog(
         confirmButton = {
             Button(
                 onClick = onDismiss,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoBlue,
-                    contentColor = Color.White
-                ),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.testTag("dismiss_achievements_button")
+                modifier = Modifier
+                    .height(48.dp)
+                    .testTag("dismiss_achievements_button")
             ) {
                 Text(
                     text = if (isSpanish) "¡Excelente!" else "Awesome!",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         },
@@ -844,17 +764,13 @@ fun AchievementsDialog(
                 Icon(
                     imageVector = Icons.Outlined.EmojiEvents,
                     contentDescription = null,
-                    tint = GeoBlue,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(26.dp)
                 )
                 Text(
                     text = if (isSpanish) "Logros" else "Achievements",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 22.sp,
-                        lineHeight = 30.sp
-                    ),
-                    color = GeoNavy
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         },
@@ -876,40 +792,42 @@ fun AchievementsDialog(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Card(
+                ElevatedCard(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = GeoCard),
-                    shape = RoundedCornerShape(16.dp)
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
+                    shape = MaterialTheme.shapes.large
                 ) {
                     Column(
-                        modifier = Modifier.padding(12.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        horizontalAlignment = Alignment.Start
                     ) {
                         val unlockedFormatted = unlockedCount.toString().padStart(2, '0')
                         Text(
                             text = if (isSpanish) "¡Llevas $unlockedFormatted de 04 insignias!" else "You have $unlockedFormatted of 04 badges!",
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 16.sp,
-                                lineHeight = 22.sp
-                            ),
-                            color = GeoNavy
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Start
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         LinearProgressIndicator(
                             progress = { unlockedCount.toFloat() / 4f },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(12.dp),
-                            color = GeoBlue,
-                            trackColor = Color.White,
-                            strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(4.dp)),
+                            color = MaterialTheme.colorScheme.primary,
+                            trackColor = MaterialTheme.colorScheme.secondaryContainer,
+                            strokeCap = androidx.compose.ui.graphics.StrokeCap.Round,
+                            drawStopIndicator = {}
                         )
                     }
                 }
 
                 AchievementCard(
-                    icon = Icons.Default.Explore,
+                    iconPainter = rememberVectorPainter(Icons.Default.Explore),
                     title = if (isSpanish) "Mente Curiosa" else "Curious Mind",
                     req = if (isSpanish) "Explora todas las figuras en el Explorador 3D." else "Explore all shapes in the 3D Explorer.",
                     desc = if (isSpanish) "¡Has observado de cerca todas las caras y vértices!" else "You have closely inspected all shapes!",
@@ -918,7 +836,7 @@ fun AchievementsDialog(
                 )
 
                 AchievementCard(
-                    icon = Icons.Default.Style,
+                    iconPainter = rememberVectorPainter(Icons.Default.Style),
                     title = if (isSpanish) "Sabio de Tarjetas" else "Card Wise",
                     req = if (isSpanish) "Voltea 12 tarjetas en Tarjetas Pregunta." else "Flip 12 flashcards to study.",
                     desc = if (isSpanish) "¡Leíste y aprendiste todas las preguntas secretas!" else "You read and learned all the secret questions!",
@@ -927,7 +845,7 @@ fun AchievementsDialog(
                 )
 
                 AchievementCard(
-                    icon = Icons.Default.Star,
+                    iconPainter = rememberVectorPainter(Icons.Default.Star),
                     title = if (isSpanish) "Súper Estrella" else "Super Star",
                     req = if (isSpanish) "Saca 8 de 10 o más en la Prueba Rápida." else "Score 8 out of 10 or more in the Exit Ticket.",
                     desc = if (isSpanish) "¡Demostraste un gran conocimiento geométrico!" else "You demonstrated great geometric knowledge!",
@@ -936,7 +854,7 @@ fun AchievementsDialog(
                 )
 
                 AchievementCard(
-                    icon = Icons.Default.WorkspacePremium,
+                    iconPainter = painterResource(R.drawable.ic_social_leaderboard),
                     title = if (isSpanish) "Mago Geométrico" else "Geometry Wizard",
                     req = if (isSpanish) "Puntuación perfecta de 10 de 10 en la Prueba Rápida." else "Get a perfect score of 10 out of 10 in the Exit Ticket.",
                     desc = if (isSpanish) "¡Eres un experto total con visión espacial perfecta!" else "You are an expert with perfect spatial vision!",
@@ -945,14 +863,14 @@ fun AchievementsDialog(
                 )
             }
         },
-        shape = RoundedCornerShape(24.dp),
-        containerColor = Color.White
+        shape = MaterialTheme.shapes.extraLarge,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
     )
 }
 
 @Composable
 fun AchievementCard(
-    icon: ImageVector,
+    iconPainter: Painter,
     title: String,
     req: String,
     desc: String,
@@ -962,12 +880,12 @@ fun AchievementCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = if (isUnlocked) activeColor.copy(alpha = 0.08f) else Color.White
+            containerColor = if (isUnlocked) activeColor.copy(alpha = 0.08f) else MaterialTheme.colorScheme.surfaceContainerLowest
         ),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         border = androidx.compose.foundation.BorderStroke(
             width = if (isUnlocked) 2.dp else 1.dp,
-            color = if (isUnlocked) activeColor else Color(0xFFE2E8F0)
+            color = if (isUnlocked) activeColor else MaterialTheme.colorScheme.outlineVariant
         )
     ) {
         Row(
@@ -979,35 +897,35 @@ fun AchievementCard(
                 modifier = Modifier
                     .size(54.dp)
                     .background(
-                        if (isUnlocked) activeColor.copy(alpha = 0.2f) else Color(0xFFF1F5F9),
+                        if (isUnlocked) activeColor.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainer,
                         RoundedCornerShape(27.dp)
                     )
                     .border(
                         width = 1.dp,
-                        color = if (isUnlocked) activeColor else Color(0xFFE2E8F0),
+                        color = if (isUnlocked) activeColor else MaterialTheme.colorScheme.outlineVariant,
                         shape = RoundedCornerShape(27.dp)
                     ),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = icon,
+                    painter = iconPainter,
                     contentDescription = title,
-                    tint = if (isUnlocked) activeColor else Color(0xFF94A3B8),
+                    tint = if (isUnlocked) activeColor else MaterialTheme.colorScheme.outline,
                     modifier = Modifier.size(26.dp)
                 )
                 if (!isUnlocked) {
                     Box(
                         modifier = Modifier
                             .size(16.dp)
-                            .background(Color.White, RoundedCornerShape(8.dp))
-                            .border(1.dp, Color(0xFF94A3B8), RoundedCornerShape(8.dp))
+                            .background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(8.dp))
+                            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
                             .align(Alignment.BottomEnd),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Lock,
                             contentDescription = "Locked",
-                            tint = Color(0xFF64748B),
+                            tint = MaterialTheme.colorScheme.outline,
                             modifier = Modifier.size(10.dp)
                         )
                     }
@@ -1017,22 +935,14 @@ fun AchievementCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 16.sp,
-                        lineHeight = 22.sp
-                    ),
-                    color = if (isUnlocked) GeoNavy else GeoNavyMuted
+                    style = MaterialTheme.typography.titleSmall,
+                    color = if (isUnlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = if (isUnlocked) desc else req,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 16.sp,
-                        lineHeight = 22.sp
-                    ),
-                    color = if (isUnlocked) GeoNavyMuted else GeoOutline
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = if (isUnlocked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.outline
                 )
             }
         }

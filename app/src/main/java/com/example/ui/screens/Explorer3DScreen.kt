@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Square
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -42,14 +41,8 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
 import com.example.ui.components.GeometryWebView
-import com.example.ui.theme.GeoBlue
-import com.example.ui.theme.GeoCard
-import com.example.ui.theme.GeoNavy
-import com.example.ui.theme.GeoOutline
-import com.example.ui.theme.GeoSurface
 
 sealed class GeometricShape(
     val id: String,
@@ -186,7 +179,7 @@ fun Explorer3DScreen(
 
     val scrollState = rememberScrollState()
 
-    val backgroundColor = GeoSurface
+    val backgroundColor = MaterialTheme.colorScheme.background
 
     Column(
         modifier = modifier
@@ -196,11 +189,11 @@ fun Explorer3DScreen(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Card(
+        ElevatedCard(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
         ) {
             Column(
                 modifier = Modifier
@@ -223,75 +216,56 @@ fun Explorer3DScreen(
                     onExpandedChange = { dropdownExpanded = it },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    var showTranslation by remember(selectedShape) { mutableStateOf(false) }
-
-                    Card(
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(48.dp)
                             .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-                            .semantics {
-                                role = Role.DropdownList
-                                contentDescription = selectorDescription
-                            }
-                            .testTag("shape_selector_dropdown"),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                        border = if (dropdownExpanded) BorderStroke(2.dp, GeoBlue) else null
+                            .padding(bottom = 4.dp)
                     ) {
-                        Row(
+                        Card(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .semantics {
+                                    role = Role.DropdownList
+                                    contentDescription = selectorDescription
+                                }
+                                .testTag("shape_selector_dropdown"),
+                            shape = MaterialTheme.shapes.large,
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                         ) {
                             Row(
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(horizontal = 16.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = if (showTranslation) selectedShape.nameEs else selectedShape.nameEn,
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 18.sp,
-                                        lineHeight = 24.sp,
-                                        color = GeoNavy
-                                    ),
-                                    modifier = Modifier.weight(1f, fill = false)
+                                    text = if (isSpanish) selectedShape.nameEs else selectedShape.nameEn,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.weight(1f)
                                 )
-                                IconButton(
-                                    onClick = { showTranslation = !showTranslation },
-                                    modifier = Modifier.size(48.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Translate,
-                                        contentDescription = if (isSpanish) "Traducir" else "Translate",
-                                        tint = GeoBlue,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
+                                Icon(
+                                    imageVector = Icons.Default.ArrowDropDown,
+                                    contentDescription = null,
+                                    tint = if (dropdownExpanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .rotate(arrowRotation)
+                                )
                             }
-                            Icon(
-                                imageVector = Icons.Default.ArrowDropDown,
-                                contentDescription = null,
-                                tint = if (dropdownExpanded) GeoBlue else GeoNavy,
-                                modifier = Modifier
-                                    .size(30.dp)
-                                    .rotate(arrowRotation)
-                            )
                         }
                     }
 
                     ExposedDropdownMenu(
                         expanded = dropdownExpanded,
                         onDismissRequest = { dropdownExpanded = false },
-                        shape = RoundedCornerShape(16.dp),
-                        containerColor = Color.White,
-                        shadowElevation = 6.dp,
-                        border = BorderStroke(1.5.dp, GeoOutline)
+                        shape = MaterialTheme.shapes.large,
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        shadowElevation = 6.dp
                     ) {
                         shapes.forEach { shape ->
                             val isSelected = selectedShape == shape
@@ -299,10 +273,12 @@ fun Explorer3DScreen(
                                 text = {
                                     Text(
                                         text = if (isSpanish) shape.nameEs else shape.nameEn,
-                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                                        fontSize = 18.sp,
-                                        lineHeight = 24.sp,
-                                        color = if (isSelected) GeoBlue else GeoNavy
+                                        style = if (isSelected) {
+                                            MaterialTheme.typography.titleMedium
+                                        } else {
+                                            MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium)
+                                        },
+                                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                                     )
                                 },
                                 trailingIcon = if (isSelected) {
@@ -310,7 +286,7 @@ fun Explorer3DScreen(
                                         Icon(
                                             imageVector = Icons.Default.Check,
                                             contentDescription = null,
-                                            tint = GeoBlue,
+                                            tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(24.dp)
                                         )
                                     }
@@ -326,8 +302,8 @@ fun Explorer3DScreen(
                                     .fillMaxWidth()
                                     .padding(horizontal = 8.dp)
                                     .heightIn(min = 56.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(if (isSelected) GeoCard else Color.Transparent)
+                                    .clip(MaterialTheme.shapes.medium)
+                                    .background(if (isSelected) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
                                     .testTag("dropdown_item_${shape.id}")
                             )
                         }
@@ -344,8 +320,8 @@ fun Explorer3DScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(300.dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(Color.White)
+                        .clip(MaterialTheme.shapes.large)
+                        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
                 ) {
                     GeometryWebView(
                         shape = selectedShape.id,
@@ -355,21 +331,23 @@ fun Explorer3DScreen(
                         autoRotate = autoRotate,
                         modifier = Modifier
                             .fillMaxSize()
-                            .clip(RoundedCornerShape(24.dp))
+                            .clip(MaterialTheme.shapes.large)
                             .semantics { contentDescription = viewerDescription }
                             .testTag("geometry_3d_view")
                     )
 
-                    IconButton(
+                    OutlinedIconButton(
                         onClick = { autoRotate = !autoRotate },
                         modifier = Modifier
-                            .align(Alignment.TopEnd)
+                            .align(Alignment.BottomStart)
                             .padding(12.dp)
                             .size(48.dp)
-                            .clip(CircleShape)
-                            .background(Color.White)
-                            .border(1.5.dp, GeoOutline, CircleShape)
-                            .testTag("toggle_auto_rotate_button")
+                            .testTag("toggle_auto_rotate_button"),
+                        colors = IconButtonDefaults.outlinedIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        ),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                     ) {
                         Icon(
                             imageVector = if (autoRotate) Icons.Default.Pause else Icons.Default.PlayArrow,
@@ -378,11 +356,16 @@ fun Explorer3DScreen(
                             } else {
                                 if (isSpanish) "Girar figura" else "Spin shape"
                             },
-                            tint = GeoNavy,
                             modifier = Modifier.size(24.dp)
                         )
                     }
                 }
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 12.dp),
+                    thickness = 1.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant
+                )
 
                 // Interactive Shape Statistics Section (Tap Vertices, Edges, or Faces to toggle)
                 Column(
@@ -392,10 +375,8 @@ fun Explorer3DScreen(
                 ) {
                     Text(
                         text = if (isSpanish) "Elementos" else "Elements",
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            color = GeoNavy
-                        )
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     // Interactive Stats Toggle Counters
@@ -462,12 +443,8 @@ fun Explorer3DScreen(
                     // Plain shape description on white card background
                     Text(
                         text = if (isSpanish) selectedShape.descriptionEs else selectedShape.descriptionEn,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            fontWeight = FontWeight.Normal,
-                            fontSize = 16.sp,
-                            lineHeight = 22.sp
-                        ),
-                        color = GeoNavy,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 8.dp)
@@ -493,25 +470,21 @@ fun ExplorerHelpDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color.White,
-        titleContentColor = GeoNavy,
-        textContentColor = GeoNavy,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurface,
         title = {
             Text(
                 text = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 22.sp,
-                    lineHeight = 30.sp
-                ),
-                color = GeoNavy
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 BulletPoint(
                     icon = Icons.Default.Autorenew,
-                    iconTint = GeoBlue,
+                    iconTint = MaterialTheme.colorScheme.primary,
                     textEs = "Gira con tu dedo: Arrastra tu dedo por el visor para girar el cuerpo en todas direcciones.",
                     textEn = "Spin with your finger: Drag across the screen to rotate the shape in all directions.",
                     isSpanish = isSpanish
@@ -554,21 +527,15 @@ fun ExplorerHelpDialog(
         confirmButton = {
             Button(
                 onClick = onDismiss,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = GeoBlue,
-                    contentColor = Color.White
-                ),
-                shape = RoundedCornerShape(12.dp)
+                modifier = Modifier.height(48.dp)
             ) {
                 Text(
                     text = if (isSpanish) "¡Entendido!" else "Got it!",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         },
-        shape = RoundedCornerShape(24.dp)
+        shape = MaterialTheme.shapes.extraLarge
     )
 }
 
@@ -588,19 +555,19 @@ fun StatCounter(
     modifier: Modifier = Modifier
 ) {
     val containerColor by animateColorAsState(
-        targetValue = if (isSelected) bgColor else Color(0xFFF1F5F9),
+        targetValue = if (isSelected) bgColor else MaterialTheme.colorScheme.surfaceContainerLow,
         label = "stat_container_color"
     )
     val borderColor by animateColorAsState(
-        targetValue = if (isSelected) activeColor else Color(0xFF64748B),
+        targetValue = if (isSelected) activeColor else MaterialTheme.colorScheme.outline,
         label = "stat_border_color"
     )
     val primaryContentColor by animateColorAsState(
-        targetValue = if (isSelected) numberColor else Color(0xFF475569),
+        targetValue = if (isSelected) numberColor else MaterialTheme.colorScheme.onSurfaceVariant,
         label = "stat_primary_content_color"
     )
     val secondaryContentColor by animateColorAsState(
-        targetValue = if (isSelected) GeoNavy else Color(0xFF475569),
+        targetValue = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
         label = "stat_secondary_content_color"
     )
 
@@ -614,7 +581,7 @@ fun StatCounter(
 
     Card(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
+            .clip(MaterialTheme.shapes.large)
             .toggleable(
                 value = isSelected,
                 role = Role.Switch,
@@ -626,7 +593,7 @@ fun StatCounter(
             .semantics {
                 stateDescription = toggleStateDesc
             },
-        shape = RoundedCornerShape(18.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = containerColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         border = BorderStroke(
@@ -648,7 +615,7 @@ fun StatCounter(
                     .background(if (isSelected) activeColor else Color.Transparent)
                     .border(
                         width = 1.5.dp,
-                        color = if (isSelected) activeColor else Color(0xFF64748B),
+                        color = if (isSelected) activeColor else MaterialTheme.colorScheme.outline,
                         shape = CircleShape
                     ),
                 contentAlignment = Alignment.Center
@@ -672,30 +639,18 @@ fun StatCounter(
             ) {
                 Text(
                     text = count.toString(),
-                    style = MaterialTheme.typography.headlineLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 28.sp,
-                        lineHeight = 32.sp
-                    ),
+                    style = MaterialTheme.typography.headlineMedium,
                     color = primaryContentColor
                 )
                 Text(
                     text = if (isSpanish) labelEs else labelEn,
-                    style = MaterialTheme.typography.labelLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 14.sp,
-                        lineHeight = 19.sp
-                    ),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = secondaryContentColor,
                     textAlign = TextAlign.Center
                 )
                 Text(
                     text = "(${if (isSpanish) subLabelEs else subLabelEn})",
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 14.sp,
-                        lineHeight = 19.sp
-                    ),
+                    style = MaterialTheme.typography.labelMedium,
                     color = secondaryContentColor,
                     textAlign = TextAlign.Center
                 )
@@ -744,12 +699,8 @@ fun BulletPoint(
         iconContent()
         Text(
             text = if (isSpanish) textEs else textEn,
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontWeight = FontWeight.Normal,
-                fontSize = 16.sp,
-                lineHeight = 22.sp
-            ),
-            color = GeoNavy
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
