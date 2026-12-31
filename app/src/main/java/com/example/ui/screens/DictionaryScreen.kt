@@ -267,13 +267,6 @@ fun DictionaryScreen(
         ProgressionData.CircleToCylinder
     )
 
-    LaunchedEffect(activeSubTab) {
-        if (activeSubTab == "2d_to_3d") {
-            kotlinx.coroutines.delay(200)
-            com.example.ui.TtsManager.speak("Cube")
-        }
-    }
-
     val backgroundColor = MaterialTheme.colorScheme.background
 
     Column(
@@ -500,11 +493,6 @@ fun DictionaryCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .clickable(
-                onClickLabel = if (isSpanish) "Escuchar nombre" else "Listen to name"
-            ) {
-                com.example.ui.TtsManager.speak(item.solidEn)
-            }
             .testTag("dictionary_card_${item.id}"),
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
@@ -579,24 +567,12 @@ fun DictionaryCard(
                     Spacer(modifier = Modifier.height(4.dp))
                     ShapeCanvas(shapeId = item.id, is3D = true, color = item.color3D)
                     Spacer(modifier = Modifier.height(6.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            text = if (isSpanish) item.solidEs else item.solidEn,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = textColor3D,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.weight(1f, fill = false)
-                        )
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
+                    Text(
+                        text = if (isSpanish) item.solidEs else item.solidEn,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = textColor3D,
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
 
