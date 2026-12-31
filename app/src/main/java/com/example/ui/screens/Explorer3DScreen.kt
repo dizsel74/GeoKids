@@ -132,7 +132,7 @@ sealed class GeometricShape(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun Explorer3DScreen(
     isSpanish: Boolean,
@@ -209,6 +209,7 @@ fun Explorer3DScreen(
                 }
                 val arrowRotation by animateFloatAsState(
                     targetValue = if (dropdownExpanded) 180f else 0f,
+                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
                     label = "dropdown_arrow_rotation"
                 )
                 ExposedDropdownMenuBox(
@@ -539,6 +540,7 @@ fun ExplorerHelpDialog(
     )
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun StatCounter(
     count: Int,
@@ -556,19 +558,33 @@ fun StatCounter(
 ) {
     val containerColor by animateColorAsState(
         targetValue = if (isSelected) bgColor else MaterialTheme.colorScheme.surfaceContainerLow,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
         label = "stat_container_color"
     )
     val borderColor by animateColorAsState(
         targetValue = if (isSelected) activeColor else MaterialTheme.colorScheme.outline,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
         label = "stat_border_color"
     )
     val primaryContentColor by animateColorAsState(
         targetValue = if (isSelected) numberColor else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
         label = "stat_primary_content_color"
     )
     val secondaryContentColor by animateColorAsState(
         targetValue = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
         label = "stat_secondary_content_color"
+    )
+    val badgeBgColor by animateColorAsState(
+        targetValue = if (isSelected) activeColor else Color.Transparent,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "stat_badge_bg_color"
+    )
+    val badgeBorderColor by animateColorAsState(
+        targetValue = if (isSelected) activeColor else MaterialTheme.colorScheme.outline,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "stat_badge_border_color"
     )
 
     val context = LocalContext.current
@@ -612,15 +628,19 @@ fun StatCounter(
                     .align(Alignment.TopEnd)
                     .size(18.dp)
                     .clip(CircleShape)
-                    .background(if (isSelected) activeColor else Color.Transparent)
+                    .background(badgeBgColor)
                     .border(
                         width = 1.5.dp,
-                        color = if (isSelected) activeColor else MaterialTheme.colorScheme.outline,
+                        color = badgeBorderColor,
                         shape = CircleShape
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                if (isSelected) {
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = isSelected,
+                    enter = scaleIn(animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()),
+                    exit = scaleOut(animationSpec = MaterialTheme.motionScheme.fastSpatialSpec())
+                ) {
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = null,

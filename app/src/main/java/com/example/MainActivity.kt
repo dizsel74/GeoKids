@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -735,6 +736,7 @@ private fun ResetAchievementsConfirmDialog(
     )
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AchievementsDialog(
     isSpanish: Boolean,
@@ -811,8 +813,13 @@ fun AchievementsDialog(
                             textAlign = TextAlign.Start
                         )
                         Spacer(modifier = Modifier.height(8.dp))
+                        val animatedBadgeProgress by animateFloatAsState(
+                            targetValue = (unlockedCount.toFloat() / 4f).coerceIn(0f, 1f),
+                            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                            label = "badges_progress_value"
+                        )
                         LinearProgressIndicator(
-                            progress = { unlockedCount.toFloat() / 4f },
+                            progress = { animatedBadgeProgress.coerceIn(0f, 1f) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(8.dp)

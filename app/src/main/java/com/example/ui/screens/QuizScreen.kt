@@ -1,11 +1,15 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -54,6 +58,7 @@ data class QuizQuestion(
     val explanationEn: String
 )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun QuizScreen(
     isSpanish: Boolean,
@@ -240,31 +245,63 @@ fun QuizScreen(
                     val isSelected = selectedAnswerIndex == index
                     val isCorrect = index == question.correctIndex
 
-                    val cardContainerColor = when {
+                    val interactionSource = remember(question.id, index) { MutableInteractionSource() }
+                    val isPressed by interactionSource.collectIsPressedAsState()
+
+                    val optionScale by animateFloatAsState(
+                        targetValue = if (isPressed || (isSelected && !isAnswerSubmitted)) 1.03f else 1f,
+                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                        label = "quiz_option_scale"
+                    )
+
+                    val targetContainerColor = when {
                         isAnswerSubmitted && isCorrect -> Color(0xFFECFDF5) // Correct highlight (green)
                         isAnswerSubmitted && isSelected && !isCorrect -> MaterialTheme.colorScheme.errorContainer // Wrong highlight (red)
                         isSelected -> MaterialTheme.colorScheme.surfaceContainerHigh // Selected highlight (soft cream/yellow)
                         else -> MaterialTheme.colorScheme.surfaceContainerLowest
                     }
+                    val cardContainerColor by animateColorAsState(
+                        targetValue = targetContainerColor,
+                        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+                        label = "quiz_option_container_color"
+                    )
 
-                    val cardBorderColor = when {
+                    val targetBorderColor = when {
                         isAnswerSubmitted && isCorrect -> GeoGreenStrong // Green border
                         isAnswerSubmitted && isSelected && !isCorrect -> MaterialTheme.colorScheme.error // Red border
                         isSelected -> MaterialTheme.colorScheme.onSurface // Navy border
                         else -> MaterialTheme.colorScheme.outline // Accessible outline for touchable option
                     }
+                    val cardBorderColor by animateColorAsState(
+                        targetValue = targetBorderColor,
+                        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+                        label = "quiz_option_border_color"
+                    )
 
-                    val textColor = when {
+                    val targetTextColor = when {
                         isAnswerSubmitted && isCorrect -> GeoGreenStrong
                         isAnswerSubmitted && isSelected && !isCorrect -> MaterialTheme.colorScheme.error
                         isSelected -> MaterialTheme.colorScheme.onSurface
                         else -> MaterialTheme.colorScheme.onSurface
                     }
+                    val textColor by animateColorAsState(
+                        targetValue = targetTextColor,
+                        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+                        label = "quiz_option_text_color"
+                    )
 
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable(enabled = !isAnswerSubmitted) {
+                            .graphicsLayer {
+                                scaleX = optionScale
+                                scaleY = optionScale
+                            }
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = LocalIndication.current,
+                                enabled = !isAnswerSubmitted
+                            ) {
                                 selectedAnswerIndex = index
                             }
                             .testTag("quiz_option_$index"),
@@ -313,8 +350,10 @@ fun QuizScreen(
             // Bottom explanation or Action Button
             AnimatedVisibility(
                 visible = isAnswerSubmitted,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
+                enter = fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()) +
+                    expandVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()),
+                exit = fadeOut(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()) +
+                    shrinkVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec())
             ) {
                 ElevatedCard(
                     modifier = Modifier.fillMaxWidth(),
@@ -416,6 +455,11 @@ fun QuizScreen(
 
         } else {
             // RESULTS SCREEN
+            var resultsVisible by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                resultsVisible = true
+            }
+
             ElevatedCard(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -430,42 +474,53 @@ fun QuizScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
-                    // Star decoration drawing
-                    val starBgColor = MaterialTheme.colorScheme.secondaryContainer
-                    Box(
-                        modifier = Modifier.size(100.dp),
-                        contentAlignment = Alignment.Center
+                    AnimatedVisibility(
+                        visible = resultsVisible,
+                        enter = scaleIn(animationSpec = MaterialTheme.motionScheme.slowSpatialSpec()) +
+                            fadeIn(animationSpec = MaterialTheme.motionScheme.slowEffectsSpec())
                     ) {
-                        Canvas(modifier = Modifier.fillMaxSize()) {
-                            // Celebrate drawing background circles
-                            drawCircle(
-                                color = starBgColor,
-                                radius = size.minDimension / 2
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(20.dp)
+                        ) {
+                            // Star decoration drawing
+                            val starBgColor = MaterialTheme.colorScheme.secondaryContainer
+                            Box(
+                                modifier = Modifier.size(100.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Canvas(modifier = Modifier.fillMaxSize()) {
+                                    // Celebrate drawing background circles
+                                    drawCircle(
+                                        color = starBgColor,
+                                        radius = size.minDimension / 2
+                                    )
+                                }
+                                Icon(
+                                    imageVector = Icons.Default.Star,
+                                    contentDescription = "Star",
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.size(64.dp)
+                                )
+                            }
+
+                            // Score Title
+                            Text(
+                                text = if (isSpanish) "¡Muy bien!" else "Great job!",
+                                style = MaterialTheme.typography.headlineMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Center
+                            )
+
+                            // Numerical fraction
+                            Text(
+                                text = "%02d / %02d".format(score, questions.size),
+                                style = MaterialTheme.typography.displayMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                textAlign = TextAlign.Center
                             )
                         }
-                        Icon(
-                            imageVector = Icons.Default.Star,
-                            contentDescription = "Star",
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                            modifier = Modifier.size(64.dp)
-                        )
                     }
-
-                    // Score Title
-                    Text(
-                        text = if (isSpanish) "¡Muy bien!" else "Great job!",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center
-                    )
-
-                    // Numerical fraction
-                    Text(
-                        text = "%02d / %02d".format(score, questions.size),
-                        style = MaterialTheme.typography.displayMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        textAlign = TextAlign.Center
-                    )
 
                     // Fun response message
                     Text(
@@ -582,6 +637,7 @@ fun QuizScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ResultsBadgeItem(
     iconPainter: Painter,
@@ -590,6 +646,18 @@ fun ResultsBadgeItem(
     color: Color,
     modifier: Modifier = Modifier
 ) {
+    var badgeAppeared by remember(isUnlocked) { mutableStateOf(!isUnlocked) }
+    LaunchedEffect(isUnlocked) {
+        if (isUnlocked) {
+            badgeAppeared = true
+        }
+    }
+    val badgeScale by animateFloatAsState(
+        targetValue = if (!isUnlocked || badgeAppeared) 1f else 0.6f,
+        animationSpec = MaterialTheme.motionScheme.slowSpatialSpec(),
+        label = "results_badge_scale"
+    )
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -598,6 +666,10 @@ fun ResultsBadgeItem(
         Box(
             modifier = Modifier
                 .size(60.dp)
+                .graphicsLayer {
+                    scaleX = badgeScale
+                    scaleY = badgeScale
+                }
                 .background(
                     if (isUnlocked) color.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surface,
                     RoundedCornerShape(30.dp)

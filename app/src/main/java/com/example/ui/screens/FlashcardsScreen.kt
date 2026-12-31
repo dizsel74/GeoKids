@@ -1,7 +1,6 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -307,6 +306,7 @@ fun FlashcardsScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FlippableCard(
     isFlipped: Boolean,
@@ -318,7 +318,8 @@ fun FlippableCard(
     // Rotation value state
     val rotation by animateFloatAsState(
         targetValue = if (isFlipped) 180f else 0f,
-        animationSpec = tween(durationMillis = 500)
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+        label = "flashcard_rotation"
     )
 
     Card(

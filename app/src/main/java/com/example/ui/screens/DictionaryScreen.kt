@@ -267,9 +267,6 @@ fun DictionaryScreen(
         if (activeSubTab == "2d_to_3d") {
             kotlinx.coroutines.delay(200)
             com.example.ui.TtsManager.speak("Cube")
-        } else {
-            kotlinx.coroutines.delay(200)
-            com.example.ui.TtsManager.speak("Equilateral Triangle")
         }
     }
 
@@ -365,6 +362,7 @@ fun DictionaryScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun CategoryAccordionCard(
     categoryKey: String,
@@ -376,6 +374,7 @@ private fun CategoryAccordionCard(
 ) {
     val arrowRotation by animateFloatAsState(
         targetValue = if (isExpanded) 180f else 0f,
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
         label = "accordion_arrow_rotation"
     )
     val stateText = if (isSpanish) {
@@ -447,8 +446,10 @@ private fun CategoryAccordionCard(
 
             AnimatedVisibility(
                 visible = isExpanded,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut()
+                enter = expandVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()) +
+                    fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
+                exit = shrinkVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()) +
+                    fadeOut(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec())
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
