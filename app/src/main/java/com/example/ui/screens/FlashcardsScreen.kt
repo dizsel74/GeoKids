@@ -38,15 +38,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
+import com.example.ui.components.ProgressHeader
 import com.example.ui.theme.GeoBlue
-import com.example.ui.theme.GeoBorder
 import com.example.ui.theme.GeoCard
 import com.example.ui.theme.GeoGreenStrong
 import com.example.ui.theme.GeoNavy
 import com.example.ui.theme.GeoNavyMuted
 import com.example.ui.theme.GeoRedStrong
 import com.example.ui.theme.GeoSurface
-import com.example.ui.theme.GeoYellow
 
 data class Flashcard(
     val id: Int,
@@ -206,29 +205,10 @@ fun FlashcardsScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        // Top Info
-        Text(
-            text = if (isSpanish) "¡Toca la tarjeta para ver la respuesta secreta!" else "Tap the card to reveal the secret answer!",
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontWeight = FontWeight.Normal,
-                fontSize = 16.sp,
-                lineHeight = 22.sp
-            ),
-            color = GeoNavyMuted,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        // Card Counter Bar
-        Text(
-            text = "${(currentIndex + 1).toString().padStart(2, '0')} / ${flashcards.size.toString().padStart(2, '0')}",
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontWeight = FontWeight.SemiBold,
-                color = GeoNavy
-            ),
-            modifier = Modifier
-                .background(GeoYellow, RoundedCornerShape(12.dp))
-                .border(1.dp, GeoBorder, RoundedCornerShape(12.dp))
-                .padding(horizontal = 16.dp, vertical = 6.dp)
+        // Progress Bar + Card Counter
+        ProgressHeader(
+            current = currentIndex + 1,
+            total = flashcards.size
         )
 
         // The Flippable Card Container

@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
+import com.example.ui.components.ProgressHeader
 import com.example.ui.theme.GeoBlue
 import com.example.ui.theme.GeoBorder
 import com.example.ui.theme.GeoCard
@@ -200,41 +201,17 @@ fun QuizScreen(
             val question = questions[currentQuestionIndex]
 
             // Progress Bar + Question Counter in the same row
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                LinearProgressIndicator(
-                    progress = { (currentQuestionIndex + 1).toFloat() / questions.size },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(10.dp)
-                        .border(1.dp, GeoBorder, RoundedCornerShape(5.dp)),
-                    color = GeoBlue,
-                    trackColor = GeoCard,
-                    strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
-                )
-
-                Text(
-                    text = "${(currentQuestionIndex + 1).toString().padStart(2, '0')} / ${questions.size.toString().padStart(2, '0')}",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = GeoNavy,
-                    modifier = Modifier
-                        .background(GeoYellow, RoundedCornerShape(12.dp))
-                        .border(1.dp, GeoBorder, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 14.dp, vertical = 6.dp)
-                )
-            }
+            ProgressHeader(
+                current = currentQuestionIndex + 1,
+                total = questions.size
+            )
 
             // Question Card
             Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .border(1.dp, GeoBorder, RoundedCornerShape(20.dp)),
+                modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
-                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp),
@@ -358,11 +335,10 @@ fun QuizScreen(
                 exit = fadeOut() + shrinkVertically()
             ) {
                 Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(1.5.dp, GeoBorder, RoundedCornerShape(16.dp)),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = GeoCard)
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
@@ -479,7 +455,6 @@ fun QuizScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 24.dp)
-                    .border(1.dp, GeoBorder, RoundedCornerShape(24.dp))
                     .testTag("results_card"),
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -523,7 +498,7 @@ fun QuizScreen(
 
                     // Numerical fraction
                     Text(
-                        text = "${score.toString().padStart(2, '0')} / ${questions.size.toString().padStart(2, '0')}",
+                        text = "%02d / %02d".format(score, questions.size),
                         style = MaterialTheme.typography.displayMedium.copy(
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 54.sp

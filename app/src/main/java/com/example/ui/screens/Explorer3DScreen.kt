@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import android.provider.Settings
 import androidx.compose.animation.*
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,12 +22,12 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Square
 import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -44,7 +46,6 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.FeedbackManager
 import com.example.ui.components.GeometryWebView
 import com.example.ui.theme.GeoBlue
-import com.example.ui.theme.GeoBorder
 import com.example.ui.theme.GeoCard
 import com.example.ui.theme.GeoNavy
 import com.example.ui.theme.GeoOutline
@@ -117,8 +118,8 @@ sealed class GeometricShape(
 
     object Cone : GeometricShape(
         id = "cone",
-        nameEs = "Cono (Pirámide de base circular)",
-        nameEn = "Cone (Circular-based pyramid)",
+        nameEs = "Cono",
+        nameEn = "Cone",
         vertices = 1,
         edges = 1,
         faces = 2,
@@ -193,54 +194,61 @@ fun Explorer3DScreen(
             .background(backgroundColor)
             .verticalScroll(scrollState)
             .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
-        // Dropdown Menu Selector Card
         Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.5.dp, GeoOutline, RoundedCornerShape(16.dp)),
-            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
-            val selectorDescription = if (isSpanish) {
-                "Elige figura, actual: ${selectedShape.nameEs}"
-            } else {
-                "Choose shape, current: ${selectedShape.nameEn}"
-            }
-            Box(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(role = Role.DropdownList) { dropdownExpanded = true }
-                    .semantics {
-                        role = Role.DropdownList
-                        contentDescription = selectorDescription
-                    }
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-                    .testTag("shape_selector_dropdown"),
-                contentAlignment = Alignment.CenterStart
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                // Dropdown Menu Selector
+                val selectorDescription = if (isSpanish) {
+                    "Elige figura, actual: ${selectedShape.nameEs}"
+                } else {
+                    "Choose shape, current: ${selectedShape.nameEn}"
+                }
+                val arrowRotation by animateFloatAsState(
+                    targetValue = if (dropdownExpanded) 180f else 0f,
+                    label = "dropdown_arrow_rotation"
+                )
+                ExposedDropdownMenuBox(
+                    expanded = dropdownExpanded,
+                    onExpandedChange = { dropdownExpanded = it },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     var showTranslation by remember(selectedShape) { mutableStateOf(false) }
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                            .semantics {
+                                role = Role.DropdownList
+                                contentDescription = selectorDescription
+                            }
+                            .testTag("shape_selector_dropdown"),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+                        border = if (dropdownExpanded) BorderStroke(2.dp, GeoBlue) else null
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = if (isSpanish) "Elige tu figura geométrica:" else "Choose 3D shape",
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Medium,
-                                    fontSize = 14.sp,
-                                    lineHeight = 19.sp,
-                                    color = GeoBlue
-                                )
-                            )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
                             Row(
+                                modifier = Modifier.weight(1f),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
@@ -248,6 +256,8 @@ fun Explorer3DScreen(
                                     text = if (showTranslation) selectedShape.nameEs else selectedShape.nameEn,
                                     style = MaterialTheme.typography.titleMedium.copy(
                                         fontWeight = FontWeight.SemiBold,
+                                        fontSize = 18.sp,
+                                        lineHeight = 24.sp,
                                         color = GeoNavy
                                     ),
                                     modifier = Modifier.weight(1f, fill = false)
@@ -264,189 +274,192 @@ fun Explorer3DScreen(
                                     )
                                 }
                             }
+                            Icon(
+                                imageVector = Icons.Default.ArrowDropDown,
+                                contentDescription = null,
+                                tint = if (dropdownExpanded) GeoBlue else GeoNavy,
+                                modifier = Modifier
+                                    .size(30.dp)
+                                    .rotate(arrowRotation)
+                            )
                         }
-                    Icon(
-                        imageVector = Icons.Default.ArrowDropDown,
-                        contentDescription = null,
-                        tint = GeoNavy,
-                        modifier = Modifier.size(30.dp)
-                    )
-                }
+                    }
 
-                DropdownMenu(
-                    expanded = dropdownExpanded,
-                    onDismissRequest = { dropdownExpanded = false },
-                    modifier = Modifier
-                        .background(Color.White)
-                        .border(1.5.dp, GeoOutline, RoundedCornerShape(12.dp))
-                ) {
-                    shapes.forEach { shape ->
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = if (isSpanish) shape.nameEs else shape.nameEn,
-                                    fontWeight = if (selectedShape == shape) FontWeight.SemiBold else FontWeight.Medium,
-                                    fontSize = 16.sp,
-                                    lineHeight = 22.sp,
-                                    color = if (selectedShape == shape) GeoBlue else GeoNavy
-                                )
-                            },
-                            onClick = {
-                                selectedShape = shape
-                                dropdownExpanded = false
-                            },
-                            modifier = Modifier.testTag("dropdown_item_${shape.id}")
-                        )
+                    ExposedDropdownMenu(
+                        expanded = dropdownExpanded,
+                        onDismissRequest = { dropdownExpanded = false },
+                        shape = RoundedCornerShape(16.dp),
+                        containerColor = Color.White,
+                        shadowElevation = 6.dp,
+                        border = BorderStroke(1.5.dp, GeoOutline)
+                    ) {
+                        shapes.forEach { shape ->
+                            val isSelected = selectedShape == shape
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = if (isSpanish) shape.nameEs else shape.nameEn,
+                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                        fontSize = 18.sp,
+                                        lineHeight = 24.sp,
+                                        color = if (isSelected) GeoBlue else GeoNavy
+                                    )
+                                },
+                                trailingIcon = if (isSelected) {
+                                    {
+                                        Icon(
+                                            imageVector = Icons.Default.Check,
+                                            contentDescription = null,
+                                            tint = GeoBlue,
+                                            modifier = Modifier.size(24.dp)
+                                        )
+                                    }
+                                } else {
+                                    null
+                                },
+                                onClick = {
+                                    selectedShape = shape
+                                    dropdownExpanded = false
+                                },
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 8.dp)
+                                    .heightIn(min = 56.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(if (isSelected) GeoCard else Color.Transparent)
+                                    .testTag("dropdown_item_${shape.id}")
+                            )
+                        }
                     }
                 }
-            }
-        }
 
-        // 3D Viewer Container
-        val viewerDescription = if (isSpanish) {
-            "${selectedShape.nameEs} en 3D, ${selectedShape.vertices} vértices, ${selectedShape.edges} aristas, ${selectedShape.faces} caras"
-        } else {
-            "${selectedShape.nameEn} in 3D, ${selectedShape.vertices} vertices, ${selectedShape.edges} edges, ${selectedShape.faces} faces"
-        }
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(300.dp)
-                .border(2.dp, GeoBorder, RoundedCornerShape(24.dp)),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                GeometryWebView(
-                    shape = selectedShape.id,
-                    showVertices = showVertices,
-                    showEdges = showEdges,
-                    showFaces = showFaces,
-                    autoRotate = autoRotate,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(RoundedCornerShape(24.dp))
-                        .semantics { contentDescription = viewerDescription }
-                        .testTag("geometry_3d_view")
-                )
-
-                IconButton(
-                    onClick = { autoRotate = !autoRotate },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(12.dp)
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(Color.White)
-                        .border(1.5.dp, GeoOutline, CircleShape)
-                        .testTag("toggle_auto_rotate_button")
-                ) {
-                    Icon(
-                        imageVector = if (autoRotate) Icons.Default.Pause else Icons.Default.PlayArrow,
-                        contentDescription = if (autoRotate) {
-                            if (isSpanish) "Pausar giro" else "Pause spin"
-                        } else {
-                            if (isSpanish) "Girar figura" else "Spin shape"
-                        },
-                        tint = GeoNavy,
-                        modifier = Modifier.size(24.dp)
-                    )
+                // 3D Viewer Container
+                val viewerDescription = if (isSpanish) {
+                    "${selectedShape.nameEs} en 3D, ${selectedShape.vertices} vértices, ${selectedShape.edges} aristas, ${selectedShape.faces} caras"
+                } else {
+                    "${selectedShape.nameEn} in 3D, ${selectedShape.vertices} vertices, ${selectedShape.edges} edges, ${selectedShape.faces} faces"
                 }
-            }
-        }
-
-        // Interactive Shape Statistics Card (Tap Vertices, Edges, or Faces to toggle)
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, GeoBorder, RoundedCornerShape(24.dp)),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(
-                    text = if (isSpanish) "Elementos" else "Elements",
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        color = GeoNavy
-                    )
-                )
-
-                // Interactive Stats Toggle Counters
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // Vertices Toggle Counter
-                    StatCounter(
-                        count = selectedShape.vertices,
-                        labelEs = "Vértices",
-                        labelEn = "Vertices",
-                        subLabelEs = "Esquinas",
-                        subLabelEn = "Corners",
-                        isSelected = showVertices,
-                        onToggle = { showVertices = it },
-                        activeColor = Color(0xFFFF5A36),
-                        bgColor = Color(0xFFFFF1EC),
-                        numberColor = Color(0xFFE0401C),
-                        isSpanish = isSpanish,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("stat_vertices")
-                    )
-
-                    // Edges Toggle Counter
-                    StatCounter(
-                        count = selectedShape.edges,
-                        labelEs = "Aristas",
-                        labelEn = "Edges",
-                        subLabelEs = "Líneas",
-                        subLabelEn = "Lines",
-                        isSelected = showEdges,
-                        onToggle = { showEdges = it },
-                        activeColor = Color(0xFF0B1A4F),
-                        bgColor = Color(0xFFEEF0F7),
-                        numberColor = Color(0xFF0B1A4F),
-                        isSpanish = isSpanish,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("stat_edges")
-                    )
-
-                    // Faces Toggle Counter
-                    StatCounter(
-                        count = selectedShape.faces,
-                        labelEs = "Caras",
-                        labelEn = "Faces",
-                        subLabelEs = "Lados",
-                        subLabelEn = "Sides",
-                        isSelected = showFaces,
-                        onToggle = { showFaces = it },
-                        activeColor = Color(0xFF4E7DFF),
-                        bgColor = Color(0xFFEEF3FF),
-                        numberColor = Color(0xFF4E7DFF),
-                        isSpanish = isSpanish,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("stat_faces")
-                    )
-                }
-
-                // Friendly description box
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(GeoCard, RoundedCornerShape(16.dp))
-                        .border(1.dp, GeoBorder, RoundedCornerShape(16.dp))
-                        .padding(12.dp)
+                        .height(300.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(Color.White)
                 ) {
+                    GeometryWebView(
+                        shape = selectedShape.id,
+                        showVertices = showVertices,
+                        showEdges = showEdges,
+                        showFaces = showFaces,
+                        autoRotate = autoRotate,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(RoundedCornerShape(24.dp))
+                            .semantics { contentDescription = viewerDescription }
+                            .testTag("geometry_3d_view")
+                    )
+
+                    IconButton(
+                        onClick = { autoRotate = !autoRotate },
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(12.dp)
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .background(Color.White)
+                            .border(1.5.dp, GeoOutline, CircleShape)
+                            .testTag("toggle_auto_rotate_button")
+                    ) {
+                        Icon(
+                            imageVector = if (autoRotate) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = if (autoRotate) {
+                                if (isSpanish) "Pausar giro" else "Pause spin"
+                            } else {
+                                if (isSpanish) "Girar figura" else "Spin shape"
+                            },
+                            tint = GeoNavy,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                }
+
+                // Interactive Shape Statistics Section (Tap Vertices, Edges, or Faces to toggle)
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = if (isSpanish) "Elementos" else "Elements",
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            color = GeoNavy
+                        )
+                    )
+
+                    // Interactive Stats Toggle Counters
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        // Vertices Toggle Counter
+                        StatCounter(
+                            count = selectedShape.vertices,
+                            labelEs = "Vértices",
+                            labelEn = "Vertices",
+                            subLabelEs = "Esquinas",
+                            subLabelEn = "Corners",
+                            isSelected = showVertices,
+                            onToggle = { showVertices = it },
+                            activeColor = Color(0xFFFF5A36),
+                            bgColor = Color(0xFFFFF1EC),
+                            numberColor = Color(0xFFE0401C),
+                            isSpanish = isSpanish,
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("stat_vertices")
+                        )
+
+                        // Edges Toggle Counter
+                        StatCounter(
+                            count = selectedShape.edges,
+                            labelEs = "Aristas",
+                            labelEn = "Edges",
+                            subLabelEs = "Líneas",
+                            subLabelEn = "Lines",
+                            isSelected = showEdges,
+                            onToggle = { showEdges = it },
+                            activeColor = Color(0xFF0B1A4F),
+                            bgColor = Color(0xFFEEF0F7),
+                            numberColor = Color(0xFF0B1A4F),
+                            isSpanish = isSpanish,
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("stat_edges")
+                        )
+
+                        // Faces Toggle Counter
+                        StatCounter(
+                            count = selectedShape.faces,
+                            labelEs = "Caras",
+                            labelEn = "Faces",
+                            subLabelEs = "Lados",
+                            subLabelEn = "Sides",
+                            isSelected = showFaces,
+                            onToggle = { showFaces = it },
+                            activeColor = Color(0xFF4E7DFF),
+                            bgColor = Color(0xFFEEF3FF),
+                            numberColor = Color(0xFF4E7DFF),
+                            isSpanish = isSpanish,
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("stat_faces")
+                        )
+                    }
+
+                    // Plain shape description on white card background
                     Text(
                         text = if (isSpanish) selectedShape.descriptionEs else selectedShape.descriptionEn,
                         style = MaterialTheme.typography.bodyMedium.copy(
@@ -454,7 +467,10 @@ fun Explorer3DScreen(
                             fontSize = 16.sp,
                             lineHeight = 22.sp
                         ),
-                        color = GeoNavy
+                        color = GeoNavy,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp)
                     )
                 }
             }
@@ -481,27 +497,15 @@ fun ExplorerHelpDialog(
         titleContentColor = GeoNavy,
         textContentColor = GeoNavy,
         title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.HelpOutline,
-                    contentDescription = null,
-                    tint = GeoBlue,
-                    modifier = Modifier.size(26.dp)
-                )
-                Text(
-                    text = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 22.sp,
-                        lineHeight = 30.sp
-                    ),
-                    color = GeoNavy
-                )
-            }
+            Text(
+                text = if (isSpanish) "¿Cómo funciona?" else "How does it work?",
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 22.sp,
+                    lineHeight = 30.sp
+                ),
+                color = GeoNavy
+            )
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -568,9 +572,6 @@ fun ExplorerHelpDialog(
     )
 }
 
-private fun borderStroke(width: androidx.compose.ui.unit.Dp, color: Color) =
-    androidx.compose.foundation.BorderStroke(width, color)
-
 @Composable
 fun StatCounter(
     count: Int,
@@ -628,8 +629,8 @@ fun StatCounter(
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        border = borderStroke(
-            width = 2.dp,
+        border = BorderStroke(
+            width = 1.5.dp,
             color = borderColor
         )
     ) {
@@ -646,7 +647,7 @@ fun StatCounter(
                     .clip(CircleShape)
                     .background(if (isSelected) activeColor else Color.Transparent)
                     .border(
-                        width = 2.dp,
+                        width = 1.5.dp,
                         color = if (isSelected) activeColor else Color(0xFF64748B),
                         shape = CircleShape
                     ),
@@ -670,7 +671,7 @@ fun StatCounter(
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(
-                    text = count.toString().padStart(2, '0'),
+                    text = count.toString(),
                     style = MaterialTheme.typography.headlineLarge.copy(
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 28.sp,

@@ -261,17 +261,14 @@ fun MainAppLayout() {
                             },
                             colors = TopAppBarDefaults.topAppBarColors(
                                 containerColor = Color.White
-                            ),
-                            modifier = Modifier.border(width = 1.dp, color = GeoBorder)
+                            )
                         )
                     },
                     bottomBar = {
                         NavigationBar(
                             containerColor = Color.White,
                             tonalElevation = 4.dp,
-                            modifier = Modifier
-                                .border(width = 1.dp, color = GeoBorder)
-                                .testTag("bottom_nav_bar")
+                            modifier = Modifier.testTag("bottom_nav_bar")
                         ) {
                             val navItemColors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = GeoNavy,
@@ -851,7 +848,7 @@ fun AchievementsDialog(
                     modifier = Modifier.size(26.dp)
                 )
                 Text(
-                    text = if (isSpanish) "Mis Logros" else "My Achievements",
+                    text = if (isSpanish) "Logros" else "Achievements",
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 22.sp,
@@ -882,8 +879,7 @@ fun AchievementsDialog(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = GeoCard),
-                    shape = RoundedCornerShape(16.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, GeoBorder)
+                    shape = RoundedCornerShape(16.dp)
                 ) {
                     Column(
                         modifier = Modifier.padding(12.dp),
@@ -904,8 +900,7 @@ fun AchievementsDialog(
                             progress = { unlockedCount.toFloat() / 4f },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(12.dp)
-                                .border(1.dp, GeoBorder, RoundedCornerShape(6.dp)),
+                                .height(12.dp),
                             color = GeoBlue,
                             trackColor = Color.White,
                             strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
